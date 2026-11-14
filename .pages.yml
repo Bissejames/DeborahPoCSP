@@ -1,0 +1,66 @@
+media:
+  input: site/images/about-cms
+  output: /images/about-cms
+  extensions: [jpg, jpeg, png, webp, gif, avif]
+  rename: safe
+content:
+  - name: about
+    label: About
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - name: eyebrow
+        label: Small heading
+        type: string
+        required: true
+      - name: heading
+        label: About heading
+        type: string
+        required: true
+      - name: paragraphs
+        label: About paragraphs
+        type: text
+        required: true
+        list:
+          min: 1
+      - name: main_image
+        label: Main photo
+        type: image
+        required: true
+      - name: main_alt
+        label: Main photo description
+        type: string
+        required: true
+      - name: secondary_image
+        label: Second photo
+        type: image
+        required: true
+      - name: secondary_alt
+        label: Second photo description
+        type: string
+        required: true
+      - name: mentorship_heading
+        label: Mentorship card heading
+        type: string
+        required: true
+      - name: mentorship_body
+        label: Mentorship card paragraph
+        type: text
+        required: true
+      - name: empowerment_heading
+        label: Economic empowerment card heading
+        type: string
+        required: true
+      - name: empowerment_body
+        label: Economic empowerment card paragraph
+        type: text
+        required: true
+      - name: maternal_support_heading
+        label: Maternal support card heading
+        type: string
+        required: true
+      - name: maternal_support_body
+        label: Maternal support card paragraph
+        type: text
+        required: true
