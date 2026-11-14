@@ -1,15 +1,15 @@
 {
   "eyebrow": "Who We Are",
   "heading": "About Deborah Circle Ministry",
+  "paragraphs": [
+    "Deborah Circle Ministry (DCM) is a faith-based nonprofit organization headquartered in Kansas, USA. It began as a mentorship initiative focused on helping women maximize their potential, live with purpose, and become agents of positive influence in their communities. TEST TEST",
+    "Today, the ministry has expanded its reach to support low-income women in Addis Ababa, Ethiopia through targeted economic empowerment programs.",
+    "Together, we are planting seeds of hope, opportunity, and change — one woman, one family, and one community at a time."
+  ],
   "main_image": "/images/about-cms/empowering.png",
   "main_alt": "Girls studying in rural Ethiopia school",
   "secondary_image": "/images/about-cms/about.png",
   "secondary_alt": "Supporting education and literacy for girls in Ethiopia",
-  "paragraphs": [
-    "Deborah Circle Ministry (DCM) is a faith-based nonprofit organization headquartered in Kansas, USA. It began as a mentorship initiative focused on helping women maximize their potential, live with purpose, and become agents of positive influence in their communities.",
-    "Today, the ministry has expanded its reach to support low-income women in Addis Ababa, Ethiopia through targeted economic empowerment programs.",
-    "Together, we are planting seeds of hope, opportunity, and change — one woman, one family, and one community at a time."
-  ],
   "mentorship_heading": "Mentorship",
   "mentorship_body": "We equip women to discover, develop, and live out their God-given potential through personal growth, spiritual enrichment, leadership development, and practical life strategies.",
   "empowerment_heading": "Economic Empowerment",
