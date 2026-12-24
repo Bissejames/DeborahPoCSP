@@ -1,0 +1,30 @@
+name: Phase 2 development checks
+on:
+  push:
+    branches: [phase2-editable-site]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/phase2-editable-site'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build publishable site
+        run: python3 scripts/build.py
+      - name: Install browser test tooling
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
+      - name: Desktop and mobile smoke test
+        run: .venv/bin/python tests/browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: success() || failure()
+        with:
+          name: development-site
+          path: dist
+          retention-days: 7
