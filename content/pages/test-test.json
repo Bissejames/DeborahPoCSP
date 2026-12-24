@@ -1,7 +1,7 @@
 {
   "title": "TEST TEST TEST NEW PAGE PAGE",
   "slug": "test-test",
-  "published": false,
+  "published": true,
   "navigation": true,
   "layout": "standard",
   "body": "<p>HEllo this is a test of a new page or section</p>"
