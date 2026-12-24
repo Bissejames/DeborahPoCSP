@@ -1,8 +1,8 @@
 {
   "title": "Phase 2 CMS Acceptance Test",
   "slug": "phase2-cms-acceptance-test",
-  "published": true,
-  "navigation": true,
+  "published": false,
+  "navigation": false,
   "layout": "standard",
   "cover": "/images/who.jpg",
   "cover_alt": "Existing ministry photograph used for temporary CMS testing",
