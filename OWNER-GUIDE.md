@@ -1,19 +1,19 @@
 # Helina's website editing guide
 
 ## Getting started (test environment)
-Your administrator will send an invitation from Pages CMS and the address of the test website when available.
+Your administrator will send an invitation from Pages CMS. The PoC test website is https://bissejames.github.io/DeborahPoCSP/. It is separate from the ministry's production website.
 1. Open https://app.pagescms.org/ and sign in using the invited email address.
-2. Open DeborahPoCSP; for this test, choose **phase2-editable-site** in the branch menu.
+2. Open DeborahPoCSP; for this test, choose **main** in the branch menu. Direct link: https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main
 3. The left menu lists Home, About, Vision and Mission, Founder, Mentorship, Fundraising, Giving and Donations, Programs, Gallery, Podcast, Who We Serve, Get Involved, Contact, Footer, New Pages, and News and Articles.
 
-Do not select main during Phase 2 testing. The test branch does not publish the currently hosted site. Saving directly to the normal publishing branch will automatically rebuild the website after rollout.
+Saving on main automatically rebuilds the PoC test website; existing section edits publish immediately after the build. New pages and articles remain unpublished until you switch Publish to website on. Do not edit the development branch unless your administrator directs you to.
 
 ## Edit an existing page
 1. Select the section (for example, About).
 2. Change the heading or click inside the formatted story. Press Enter for a new paragraph; use the editor toolbar for heading styles, bold, italic, links and lists. Use the visual editor rather than source code.
 3. To add a photo, insert an image using the editor's image command. Choose an existing photo or upload one; write a short description of the photo. For an existing photo field, select a different image and update the description beside it.
 4. Check the wording and images in the editor before selecting **Save**. The editor is not an exact preview of the rendered website.
-5. After rollout, refreshing the website in a few minutes will show the change. If not, contact the administrator.
+5. After saving, refreshing the website in a few minutes will show the change. If not, contact the administrator.
 
 ## Gallery, campaigns and program videos
 Open the relevant section; add a row to add another photo or video, fill in its description and reorder or remove rows using the list controls. For video, use a Google Drive preview address or YouTube embed address, not a regular watch link. Ask the administrator for help if necessary.
@@ -36,7 +36,7 @@ Use JPG, PNG or WebP for normal photographs; preferably resize very large images
 
 ## Drafts, preview and recovery
 - Unsaved edits may be kept in the browser's Pages CMS local draft (not shared across devices). A saved unpublished page or article stays out of the built public site, but the current GitHub repository is public; never store private information in a saved draft or upload.
-- The rich-text editor lets you review formatting before saving; an exact live full-site preview is not configured. Ask the administrator to preview the development build before rollout.
+- The rich-text editor lets you review formatting before saving; an exact live full-site preview is not configured. For a full-site preview, ask the administrator to prepare a separate development build. Saving edits to existing sections on main publishes them directly to the PoC.
 - If you make a mistake before saving, use Undo or discard the editor draft. If already saved, reopen the section, correct the content and save again.
 - For a large accidental deletion or older version, ask your administrator to recover the file from version history. One-click owner rollback has not been verified in Pages CMS.
 - The original website's subscriptions are not connected to a mailing service. Do not expect the Subscribe or Join buttons to collect addresses.
