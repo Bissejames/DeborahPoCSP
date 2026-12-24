@@ -8,7 +8,7 @@ permissions:
 jobs:
   check:
     if: github.ref == 'refs/heads/phase2-editable-site'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
@@ -17,11 +17,13 @@ jobs:
         run: python3 scripts/build.py
       - name: Install browser test tooling
         run: |
-          python3 -m pip install playwright==1.56.0
-          python3 -m playwright install --with-deps chromium
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright==1.56.0
+          .venv/bin/python -m playwright install --with-deps chromium
       - name: Desktop and mobile smoke test
-        run: python3 tests/browser_check.py
+        run: .venv/bin/python tests/browser_check.py
       - uses: actions/upload-artifact@v4
+        if: success() || failure()
         with:
           name: development-site
           path: dist
