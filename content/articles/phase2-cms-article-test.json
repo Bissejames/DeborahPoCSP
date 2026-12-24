@@ -1,8 +1,0 @@
-{
-  "title": "Phase 2 CMS Article Test",
-  "slug": "phase2-cms-article-test",
-  "published": false,
-  "date": "2026-12-24",
-  "layout": "standard",
-  "body": "<h2>Test article</h2><p>This is an unpublished development-only acceptance test article.</p>"
-}
