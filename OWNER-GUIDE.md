@@ -1,12 +1,42 @@
-# Editing About on the Deborah Circle Ministry test website
+# Helina's website editing guide
 
-Use this guide once your site administrator sends you the Pages CMS invitation and the test site link.
+## Getting started (test environment)
+Your administrator will send an invitation from Pages CMS and the address of the test website when available.
+1. Open https://app.pagescms.org/ and sign in using the invited email address.
+2. Open DeborahPoCSP; for this test, choose **phase2-editable-site** in the branch menu.
+3. The left menu lists Home, About, Vision and Mission, Founder, Mentorship, Fundraising, Giving and Donations, Programs, Gallery, Podcast, Who We Serve, Get Involved, Contact, Footer, New Pages, and News and Articles.
 
-1. Open the invitation or go to [Pages CMS](https://app.pagescms.org/). Follow the sign-in prompts using the email address your administrator invited.
-2. Open **DeborahPoCSP**, select **main** if prompted, then open **About**.
-3. Edit **About heading** or **About paragraphs**. Use one entry per paragraph. You can also edit the small heading and the three cards below the main text.
-4. To replace a photo, open **Main photo** or **Second photo**, then choose an existing image or upload a JPG, PNG, or WebP. Update the corresponding photo description so it describes the new picture. Keep photos that are still in use.
-5. Click **Save**. Give the test website a few minutes to rebuild, then open or refresh the test link and select **About**.
-6. If you spot a mistake, open **About** in Pages CMS, correct it, and save again. If the test site still shows the old version after a few minutes, tell your administrator what you changed and when.
+Do not select main during Phase 2 testing. The test branch does not publish the currently hosted site. Saving directly to the normal publishing branch will automatically rebuild the website after rollout.
 
-Saving publishes to the test website after the build completes. The ministry’s current website is separate from this test.
+## Edit an existing page
+1. Select the section (for example, About).
+2. Change the heading or click inside the formatted story. Press Enter for a new paragraph; use the editor toolbar for heading styles, bold, italic, links and lists. Use the visual editor rather than source code.
+3. To add a photo, insert an image using the editor's image command. Choose an existing photo or upload one; write a short description of the photo. For an existing photo field, select a different image and update the description beside it.
+4. Check the wording and images in the editor before selecting **Save**. The editor is not an exact preview of the rendered website.
+5. After rollout, refreshing the website in a few minutes will show the change. If not, contact the administrator.
+
+## Gallery, campaigns and program videos
+Open the relevant section; add a row to add another photo or video, fill in its description and reorder or remove rows using the list controls. For video, use a Google Drive preview address or YouTube embed address, not a regular watch link. Ask the administrator for help if necessary.
+Use JPG, PNG or WebP for normal photographs; preferably resize very large images to around 1600 pixels wide before uploading. The upload limit is 5 MB per file. The original photos are preserved. Do not delete a media file if another page uses it.
+
+## New page
+1. Select **New Pages** and **New entry**.
+2. Enter a page title and a short, unique URL name, e.g. community-outreach. Use lowercase letters, numbers and hyphens only. The resulting address is /pages/community-outreach/.
+3. Choose Standard, Wide or Feature with cover photo. All support formatted text and inline images; Wide provides more room, and Feature puts more emphasis on a cover photo.
+4. Enter the content and optionally select a cover photo with a description.
+5. Leave **Publish to website** off until ready. Turn **Show in main navigation** on if the page should appear under More after publishing.
+6. Create the entry. When ready, open it again and turn Publish to website on, then Save.
+7. Turn Publish to website off to remove the page from the generated site and menu while retaining the entry. Use Delete only when certain. Avoid changing a URL name on an already shared page because old links will stop working.
+
+## Article or announcement
+1. Select **News and Articles**, then New entry.
+2. Add title, URL name, publication date, layout, cover photo and formatted content.
+3. Leave Publish to website off for a draft. When ready, switch it on and save. The article automatically appears in More → News & Updates, newest dates first. Its address is /news/your-url-name/.
+4. To remove an article, turn Publish off or delete the entry.
+
+## Drafts, preview and recovery
+- Unsaved edits may be kept in the browser's Pages CMS local draft (not shared across devices). A saved unpublished page or article stays out of the built public site, but the current GitHub repository is public; never store private information in a saved draft or upload.
+- The rich-text editor lets you review formatting before saving; an exact live full-site preview is not configured. Ask the administrator to preview the development build before rollout.
+- If you make a mistake before saving, use Undo or discard the editor draft. If already saved, reopen the section, correct the content and save again.
+- For a large accidental deletion or older version, ask your administrator to recover the file from version history. One-click owner rollback has not been verified in Pages CMS.
+- The original website's subscriptions are not connected to a mailing service. Do not expect the Subscribe or Join buttons to collect addresses.

@@ -1,66 +1,976 @@
 media:
-  input: site/images/about-cms
-  output: /images/about-cms
-  extensions: [jpg, jpeg, png, webp, gif, avif]
+  input: site/images
+  output: /images
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - gif
+  - avif
   rename: safe
+  maxsize: 5MB
 content:
-  - name: about
-    label: About
-    type: file
-    path: content/about.json
-    format: json
+- name: home
+  label: Home
+  type: file
+  path: content/home.json
+  format: json
+  fields:
+  - name: hero_eyebrow
+    label: Hero eyebrow — Faith · Empowerment · Transformation
+    type: string
+  - name: hero_scripture
+    label: Opening scripture
+    type: string
+  - name: hero_scripture_ref
+    label: Scripture reference
+    type: string
+  - name: hero_sub
+    label: Welcome message
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: btn_primary
+    label: Btn primary — Donate Now
+    type: string
+  - name: btn_outline
+    label: Btn outline — Learn More
+    type: string
+- name: about
+  label: About
+  type: file
+  path: content/about.json
+  format: json
+  fields:
+  - name: eyebrow
+    label: Small heading
+    type: string
+  - name: heading
+    label: About heading
+    type: string
+  - name: body
+    label: About story
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: main_image
+    label: Main photograph
+    type: image
+    required: true
+  - name: main_alt
+    label: Main photo description
+    type: string
+    required: true
+  - name: secondary_image
+    label: Second photograph
+    type: image
+    required: true
+  - name: secondary_alt
+    label: Second photo description
+    type: string
+    required: true
+  - name: mentorship_heading
+    label: Mentorship heading
+    type: string
+  - name: mentorship_body
+    label: Mentorship paragraph
+    type: text
+  - name: empowerment_heading
+    label: Economic empowerment heading
+    type: string
+  - name: empowerment_body
+    label: Economic empowerment paragraph
+    type: text
+  - name: maternal_support_heading
+    label: Maternal support heading
+    type: string
+  - name: maternal_support_body
+    label: Maternal support paragraph
+    type: text
+- name: vision
+  label: Vision and Mission
+  type: file
+  path: content/vision.json
+  format: json
+  fields:
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: subheading
+    label: Subheading — Our Vision
+    type: string
+  - name: body
+    label: Body — To provide financial support, training, an…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_2
+    label: Subheading — Our Mission
+    type: string
+  - name: body_2
+    label: Body — To awaken and empower women to live for th…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+- name: founder
+  label: Founder
+  type: file
+  path: content/founder.json
+  format: json
+  fields:
+  - name: photo
+    label: Photograph
+    type: image
+    required: true
+  - name: photo_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: heading
+    label: Heading — Helina Kebede
+    type: string
+  - name: founder_title
+    label: Founder title — Founder & Director
+    type: string
+  - name: founder_bio
+    label: Founder biography
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body
+    label: Body — "Arise, shine, for your light has come, an…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: amharic
+    label: Amharic — ብርሃንሽ መጥቶአልና፥ የእግዚአብሔርም ክብር ወቶልሻልና ተነሺ፥ አብ…
+    type: string
+  - name: button
+    label: Button — ✉ DCMinistrypodcast@gmail.com
+    type: string
+  - name: button_2
+    label: Button — 📞 +1 (913) 636-2316
+    type: string
+  - name: social_link
+    label: Social link — Instagram
+    type: string
+  - name: social_link_2
+    label: Social link — LinkedIn
+    type: string
+  - name: social_link_3
+    label: Social link — Viber
+    type: string
+  - name: social_link_4
+    label: Social link — Facebook
+    type: string
+  - name: link_url
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_2
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_3
+    label: Link destination — www.instagram.com
+    type: string
+    required: true
+  - name: link_url_4
+    label: Link destination — www.linkedin.com
+    type: string
+    required: true
+  - name: link_url_5
+    label: Link destination — invite.viber.com
+    type: string
+    required: true
+  - name: link_url_6
+    label: Link destination — www.facebook.com
+    type: string
+    required: true
+- name: mentorship
+  label: Mentorship
+  type: file
+  path: content/mentorship.json
+  format: json
+  fields:
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: section_lead
+    label: Introduction
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: stat_label
+    label: Impact statistic label — Women Empowered Through Skills Training
+    type: string
+  - name: stat_label_2
+    label: Impact statistic label — Small Businesses Successfully Launched
+    type: string
+  - name: stat_label_3
+    label: Impact statistic label — Mothers and Newborns Supported
+    type: string
+  - name: subheading
+    label: Subheading — Mentorship for Women
+    type: string
+  - name: body
+    label: Body — We believe every woman has unique gifts an…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_2
+    label: Body — We focus on building a supportive communit…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: viber_cta
+    label: Viber cta — 📱 Join Our Viber Community
+    type: string
+  - name: subheading_2
+    label: Subheading — In Partnership With Enat Bank & Enkuwa Tab…
+    type: string
+  - name: bullet
+    label: Bullet — Small, low-interest loans to launch or gro…
+    type: string
+  - name: bullet_2
+    label: Bullet — Mentorship for business guidance and confi…
+    type: string
+  - name: bullet_3
+    label: Bullet — Training in financial literacy and persona…
+    type: string
+  - name: body_3
+    label: Body — Through our program, women gain the tools …
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: link_url
+    label: Link destination — invite.viber.com
+    type: string
+    required: true
+  - name: stat1
+    label: Impact statistic 1
+    type: number
+    required: true
+  - name: stat2
+    label: Impact statistic 2
+    type: number
+    required: true
+  - name: stat3
+    label: Impact statistic 3
+    type: number
+    required: true
+- name: fundraising
+  label: Fundraising
+  type: file
+  path: content/fundraising.json
+  format: json
+  fields:
+  - name: items
+    label: Campaign photos
+    type: object
+    list: true
     fields:
-      - name: eyebrow
-        label: Small heading
-        type: string
-        required: true
-      - name: heading
-        label: About heading
-        type: string
-        required: true
-      - name: paragraphs
-        label: About paragraphs
-        type: text
-        required: true
-        list:
-          min: 1
-      - name: main_image
-        label: Main photo
-        type: image
-        required: true
-      - name: main_alt
-        label: Main photo description
-        type: string
-        required: true
-      - name: secondary_image
-        label: Second photo
-        type: image
-        required: true
-      - name: secondary_alt
-        label: Second photo description
-        type: string
-        required: true
-      - name: mentorship_heading
-        label: Mentorship card heading
-        type: string
-        required: true
-      - name: mentorship_body
-        label: Mentorship card paragraph
-        type: text
-        required: true
-      - name: empowerment_heading
-        label: Economic empowerment card heading
-        type: string
-        required: true
-      - name: empowerment_body
-        label: Economic empowerment card paragraph
-        type: text
-        required: true
-      - name: maternal_support_heading
-        label: Maternal support card heading
-        type: string
-        required: true
-      - name: maternal_support_body
-        label: Maternal support card paragraph
-        type: text
-        required: true
+    - name: image
+      label: Photo
+      type: image
+      required: true
+    - name: alt
+      label: Describe the photo
+      type: string
+      required: true
+    - name: caption
+      label: Caption
+      type: text
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: section_lead
+    label: Introduction
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: btn_primary
+    label: Btn primary — Support a Campaign
+    type: string
+- name: donate
+  label: Giving and Donations
+  type: file
+  path: content/donate.json
+  format: json
+  fields:
+  - name: photo
+    label: Photograph
+    type: image
+    required: true
+  - name: photo_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: video_url
+    label: Video embed URL
+    type: string
+    required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: body
+    label: Body — Ghandi Hospital Donation – January 2025. A…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_2
+    label: 'Body — Video: Distribution of donated supplies to…'
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading
+    label: Subheading — How You Can Help
+    type: string
+  - name: body_3
+    label: Body — Your contributions create real change. Eve…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: label
+    label: Label — Make a One-Time or Monthly Gift
+    type: string
+  - name: body_4
+    label: Body — Every amount counts and directly supports …
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: label_2
+    label: Label — Spread the Word
+    type: string
+  - name: body_5
+    label: Body — Share our mission with friends and family …
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_6
+    label: Body — Together, we can empower women, uplift fam…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: btn_primary
+    label: Btn primary — Donate via PayPal
+    type: string
+- name: programs
+  label: Programs
+  type: file
+  path: content/programs.json
+  format: json
+  fields:
+  - name: items
+    label: Program videos
+    type: object
+    list: true
+    fields:
+    - name: url
+      label: Google Drive or YouTube embed URL
+      type: string
+      required: true
+    - name: video_title
+      label: Accessible video title
+      type: string
+      required: true
+    - name: title
+      label: Heading
+      type: string
+      required: true
+    - name: description
+      label: Description
+      type: text
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: section_lead
+    label: Introduction
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body
+    label: Body — This initiative provided essential supplie…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+- name: gallery
+  label: Gallery
+  type: file
+  path: content/gallery.json
+  format: json
+  fields:
+  - name: items
+    label: Gallery photos
+    type: object
+    list: true
+    fields:
+    - name: image
+      label: Photo
+      type: image
+      required: true
+    - name: alt
+      label: Describe the photo
+      type: string
+      required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+- name: podcast
+  label: Podcast
+  type: file
+  path: content/podcast.json
+  format: json
+  fields:
+  - name: video_url
+    label: Video embed URL
+    type: string
+    required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: subheading
+    label: Subheading — Inspiration for Your Journey
+    type: string
+  - name: body
+    label: Body — This podcast is designed to inspire, empow…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_2
+    label: Body — Real-life stories of hope — testimonials s…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: yt_link
+    label: Yt link — ▶ Watch on YouTube
+    type: string
+  - name: link_url
+    label: Link destination — www.youtube.com
+    type: string
+    required: true
+- name: who
+  label: Who We Serve
+  type: file
+  path: content/who.json
+  format: json
+  fields:
+  - name: photo
+    label: Photograph
+    type: image
+    required: true
+  - name: photo_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: body
+    label: Body — We are a nonprofit organization dedicated …
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading
+    label: Subheading — What Makes Us Different
+    type: string
+  - name: body_2
+    label: Body — Faith-led programs that build both persona…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_3
+    label: Body — Education-focused initiatives tailored for…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_4
+    label: Body — Community partnerships that create lasting…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_5
+    label: Body — Supportive mentoring relationships across …
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_2
+    label: Subheading — 🇪🇹 Where We Serve in Ethiopia
+    type: string
+  - name: body_6
+    label: Body — We focus on rural women — supporting educa…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_3
+    label: Subheading — 🇺🇸 Where We Serve in the United States
+    type: string
+  - name: body_7
+    label: Body — We support immigrant and underserved commu…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_8
+    label: Body — "Together, we are building a legacy of str…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+- name: involve
+  label: Get Involved
+  type: file
+  path: content/involve.json
+  format: json
+  fields:
+  - name: photo
+    label: Photograph
+    type: image
+    required: true
+  - name: photo_alt
+    label: Photo description
+    type: string
+    required: true
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: body
+    label: Body — Join us in our mission to uplift women, em…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading
+    label: Subheading — Make a Donation
+    type: string
+  - name: body_2
+    label: Body — Your financial contribution funds scholars…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_2
+    label: Subheading — Volunteer
+    type: string
+  - name: body_3
+    label: Body — Whether it's community outreach, virtual m…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_3
+    label: Subheading — Become a Mentor
+    type: string
+  - name: body_4
+    label: Body — Share your experiences and guide others th…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_4
+    label: Subheading — Partner With Us
+    type: string
+  - name: body_5
+    label: Body — We welcome collaborations with churches, n…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: subheading_5
+    label: Subheading — Spread the Word
+    type: string
+  - name: body_6
+    label: Body — Follow us on social media and help us reac…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: body_7
+    label: Body — Ready to take the next step?
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: btn_primary
+    label: Btn primary — Contact Us to Get Started
+    type: string
+- name: contact
+  label: Contact
+  type: file
+  path: content/contact.json
+  format: json
+  fields:
+  - name: section_eyebrow
+    label: Small heading
+    type: string
+  - name: section_title
+    label: Section heading
+    type: string
+  - name: contact_label
+    label: Contact label — Phone
+    type: string
+  - name: button
+    label: Button — +1 (913) 636-2316
+    type: string
+  - name: contact_label_2
+    label: Contact label — Email
+    type: string
+  - name: button_2
+    label: Button — DCMinistrypodcast@gmail.com
+    type: string
+  - name: contact_label_3
+    label: Contact label — Follow Us
+    type: string
+  - name: follow_link
+    label: Follow link — Facebook
+    type: string
+  - name: follow_link_2
+    label: Follow link — Instagram
+    type: string
+  - name: follow_link_3
+    label: Follow link — LinkedIn
+    type: string
+  - name: follow_link_4
+    label: Follow link — YouTube
+    type: string
+  - name: label
+    label: Label — Stay Connected — Subscribe for Updates
+    type: string
+  - name: btn_primary
+    label: Btn primary — Make a Donation
+    type: string
+  - name: link_url
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_2
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_3
+    label: Link destination — www.facebook.com
+    type: string
+    required: true
+  - name: link_url_4
+    label: Link destination — www.instagram.com
+    type: string
+    required: true
+  - name: link_url_5
+    label: Link destination — www.linkedin.com
+    type: string
+    required: true
+  - name: link_url_6
+    label: Link destination — www.youtube.com
+    type: string
+    required: true
+- name: footer
+  label: Footer
+  type: file
+  path: content/footer.json
+  format: json
+  fields:
+  - name: subheading
+    label: Subheading — Partner with Deborah Circle Ministry to em…
+    type: string
+  - name: body
+    label: Body — Your support helps provide mentorship, mat…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: footer_cta_btn
+    label: Footer cta btn — Donate Now →
+    type: string
+  - name: footer_about
+    label: Footer about — Deborah Circle Ministry is a faith-based n…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: footer_badge
+    label: Footer badge — 501(c)(3) Nonprofit
+    type: string
+  - name: footer_badge_2
+    label: Footer badge — Kansas, USA
+    type: string
+  - name: footer_badge_3
+    label: Footer badge — Serving Ethiopia & USA
+    type: string
+  - name: subheading_2
+    label: Subheading — Explore
+    type: string
+  - name: button
+    label: Button — About Us
+    type: string
+  - name: button_2
+    label: Button — Vision & Mission
+    type: string
+  - name: button_3
+    label: Button — Founder
+    type: string
+  - name: button_4
+    label: Button — Mentorship
+    type: string
+  - name: button_5
+    label: Button — Gallery
+    type: string
+  - name: button_6
+    label: Button — Podcast
+    type: string
+  - name: subheading_3
+    label: Subheading — Programs
+    type: string
+  - name: button_7
+    label: Button — Fundraising Campaigns
+    type: string
+  - name: button_8
+    label: Button — Giving & Donations
+    type: string
+  - name: button_9
+    label: Button — Programs in Action
+    type: string
+  - name: button_10
+    label: Button — Who We Serve
+    type: string
+  - name: button_11
+    label: Button — Get Involved
+    type: string
+  - name: button_12
+    label: Button — Join Viber Community
+    type: string
+  - name: subheading_4
+    label: Subheading — Contact
+    type: string
+  - name: footer_contact_label
+    label: Footer contact label — Email
+    type: string
+  - name: button_13
+    label: Button — DCMinistrypodcast@gmail.com
+    type: string
+  - name: footer_contact_label_2
+    label: Footer contact label — Phone
+    type: string
+  - name: button_14
+    label: Button — +1 (913) 636-2316
+    type: string
+  - name: footer_contact_label_3
+    label: Footer contact label — Headquartered
+    type: string
+  - name: footer_contact_value
+    label: Footer contact value — Kansas, United States
+    type: string
+  - name: button_15
+    label: Button — FB
+    type: string
+  - name: button_16
+    label: Button — IG
+    type: string
+  - name: button_17
+    label: Button — IN
+    type: string
+  - name: button_18
+    label: Button — YT
+    type: string
+  - name: body_2
+    label: Body — Stay connected with ministry updates, camp…
+    type: rich-text
+    options:
+      format: html
+      switcher: false
+  - name: button_19
+    label: Button — Contact
+    type: string
+  - name: button_20
+    label: Button — Volunteer
+    type: string
+  - name: button_21
+    label: Button — Donate
+    type: string
+  - name: link_url
+    label: Link destination — invite.viber.com
+    type: string
+    required: true
+  - name: link_url_2
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_3
+    label: Contact link
+    type: string
+    required: true
+  - name: link_url_4
+    label: Link destination — www.facebook.com
+    type: string
+    required: true
+  - name: link_url_5
+    label: Link destination — www.instagram.com
+    type: string
+    required: true
+  - name: link_url_6
+    label: Link destination — www.linkedin.com
+    type: string
+    required: true
+  - name: link_url_7
+    label: Link destination — www.youtube.com
+    type: string
+    required: true
+- name: pages
+  label: New Pages
+  type: collection
+  path: content/pages
+  format: json
+  filename: '{primary}.json'
+  view:
+    primary: slug
+    fields:
+    - title
+    - published
+    - navigation
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: slug
+    label: URL name (lowercase words separated by hyphens)
+    type: string
+    required: true
+  - name: published
+    label: Publish to website
+    type: boolean
+    default: false
+  - name: navigation
+    label: Show in main navigation
+    type: boolean
+    default: false
+  - name: layout
+    label: Page layout
+    type: select
+    default: standard
+    options: &id001
+      values:
+      - value: standard
+        label: Standard page
+      - value: wide
+        label: Wide page
+      - value: feature
+        label: Feature with cover photo
+  - name: cover
+    label: Cover photo (optional)
+    type: image
+  - name: cover_alt
+    label: Cover photo description
+    type: string
+  - name: body
+    label: Page content
+    type: rich-text
+    options: &id002
+      format: html
+      switcher: false
+- name: articles
+  label: News and Articles
+  type: collection
+  path: content/articles
+  format: json
+  filename: '{primary}.json'
+  view:
+    primary: slug
+    fields:
+    - title
+    - published
+    - date
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: slug
+    label: URL name (lowercase words separated by hyphens)
+    type: string
+    required: true
+  - name: published
+    label: Publish to website
+    type: boolean
+    default: false
+  - name: date
+    label: Publication date
+    type: date
+    required: true
+    options:
+      format: yyyy-MM-dd
+  - name: layout
+    label: Page layout
+    type: select
+    default: standard
+    options: *id001
+  - name: cover
+    label: Cover photo (optional)
+    type: image
+  - name: cover_alt
+    label: Cover photo description
+    type: string
+  - name: body
+    label: Page content
+    type: rich-text
+    options: *id002

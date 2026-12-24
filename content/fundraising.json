@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "image": "/images/fund.jpg",
+      "alt": "Women receiving business training",
+      "caption": "Donations given at Ghandi Hospital"
+    },
+    {
+      "image": "/images/zaw.jpg",
+      "alt": "Small business owners in Ethiopia",
+      "caption": "Providing hope for women at hospitals through donations"
+    },
+    {
+      "image": "/images/fund2.jpg",
+      "alt": "Healthcare outreach in rural Ethiopia",
+      "caption": "Healthcare outreach in rural Ethiopia"
+    },
+    {
+      "image": "/images/fund4.jpg",
+      "alt": "Financial literacy workshop",
+      "caption": "Hospital donation distributions for women in need"
+    },
+    {
+      "image": "/images/fund5.jpg",
+      "alt": "Community gathering and empowerment",
+      "caption": "Donations given at hospitals for those in need"
+    },
+    {
+      "image": "/images/fund6.jpg",
+      "alt": "Women-led market stalls",
+      "caption": "Donations given at hospitals for those in need"
+    },
+    {
+      "image": "/images/fund7.jpg",
+      "alt": "Training program graduation",
+      "caption": "Hospital donations distribution"
+    },
+    {
+      "image": "/images/fund8.jpg",
+      "alt": "Entrepreneurship coaching session",
+      "caption": "Gathered donations distributed to hospitals"
+    }
+  ],
+  "section_eyebrow": "Campaigns & Outreach",
+  "section_title": "Fundraising Campaigns",
+  "section_lead": "<p>We actively raise funds to support women's training and healthcare initiatives in Ethiopia.</p>",
+  "btn_primary": "Support a Campaign"
+}

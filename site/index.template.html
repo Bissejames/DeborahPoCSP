@@ -732,7 +732,7 @@
     <a href="#involve">Get Involved</a>
     <a href="#podcast">Podcast</a>
     <a href="#contact">Contact</a>
-    <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="nav-donate">Donate</a>
+    {{EXTRA_NAV}}<a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="nav-donate">Donate</a>
   </div>
   <button class="nav-hamburger" onclick="toggleMenu()" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -747,7 +747,7 @@
   <a href="#involve" onclick="closeMenu()">Get Involved</a>
   <a href="#podcast" onclick="closeMenu()">Podcast</a>
   <a href="#contact" onclick="closeMenu()">Contact</a>
-  <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank">Donate Now →</a>
+  {{EXTRA_NAV}}<a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank">Donate Now →</a>
 </div>
 
 <!-- HERO -->
@@ -755,13 +755,13 @@
   <div class="hero-bg-pattern"></div>
   <div class="hero-gold-bar"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Faith · Empowerment · Transformation</div>
-    <h1 class="hero-scripture">"Arise, shine, for your light has come, and the glory of the LORD rises upon you."</h1>
-    <p class="hero-scripture-ref">Isaiah 60:1</p>
-    <p class="hero-sub">Join Deborah Circle Ministry in creating lasting impact through love, support, and opportunity — for women in Ethiopia and underserved communities across the United States.</p>
+    <div class="hero-eyebrow">{{FIELD:home:hero_eyebrow:string}}</div>
+    <h1 class="hero-scripture">{{FIELD:home:hero_scripture:string}}</h1>
+    <p class="hero-scripture-ref">{{FIELD:home:hero_scripture_ref:string}}</p>
+    {{RICHATTR:FIELD:home:hero_sub:rich-text:20636c6173733d226865726f2d73756222}}
     <div class="hero-ctas">
-      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">Donate Now</a>
-      <a href="#about" class="btn-outline">Learn More</a>
+      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">{{FIELD:home:btn_primary:string}}</a>
+      <a href="#about" class="btn-outline">{{FIELD:home:btn_outline:string}}</a>
     </div>
   </div>
   <div class="hero-scroll">
@@ -811,17 +811,17 @@
 <!-- VISION / MISSION -->
 <section id="vision" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Purpose &amp; Direction</p>
-    <h2 class="section-title">Our Vision &amp; Mission</h2>
+    <p class="section-eyebrow">{{FIELD:vision:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:vision:section_title:string}}</h2>
     <div class="divider" style="background:var(--gold-light);"></div>
     <div class="vm-grid">
       <div class="vm-block">
-        <h3>Our Vision</h3>
-        <p>To provide financial support, training, and mentorship that enable women to build sustainable, purpose-driven lives — achieving independence and becoming agents of lasting change in their communities.</p>
+        <h3>{{FIELD:vision:subheading:string}}</h3>
+        {{RICHATTR:FIELD:vision:body:rich-text:}}
       </div>
       <div class="vm-block">
-        <h3>Our Mission</h3>
-        <p>To awaken and empower women to live for their God-given purpose through mentorship and intentional development of their gifts and talents. To equip low-income women in Ethiopia with practical tools, training, and financial resources so they can start businesses, gain independence, and uplift their communities.</p>
+        <h3>{{FIELD:vision:subheading_2:string}}</h3>
+        {{RICHATTR:FIELD:vision:body_2:rich-text:}}
       </div>
     </div>
   </div>
@@ -830,31 +830,31 @@
 <!-- FOUNDER -->
 <section id="founder" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Leadership</p>
-    <h2 class="section-title">Meet Our Founder</h2>
+    <p class="section-eyebrow">{{FIELD:founder:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:founder:section_title:string}}</h2>
     <div class="divider"></div>
     <div class="founder-grid">
       <div class="founder-photo-wrap">
         <div class="founder-gold-accent"></div>
-        <img class="founder-photo" src="images/dep.jpg" alt="Helina Kebede, Founder and Director of Deborah Circle Ministry"/>
+        <img class="founder-photo" src="{{FIELD:founder:photo:image}}" alt="{{FIELD:founder:photo_alt:string}}"/>
       </div>
       <div class="founder-info">
-        <h2>Helina Kebede</h2>
-        <div class="founder-title">Founder &amp; Director</div>
-        <p class="founder-bio">Helina is the visionary behind Deborah Circle Ministry. With a heart for mentoring and empowering women, she leads the organization with passion, faith, and a commitment to lasting impact.</p>
+        <h2>{{FIELD:founder:heading:string}}</h2>
+        <div class="founder-title">{{FIELD:founder:founder_title:string}}</div>
+        {{RICHATTR:FIELD:founder:founder_bio:rich-text:20636c6173733d22666f756e6465722d62696f22}}
         <div class="founder-quote">
-          <p>"Arise, shine, for your light has come, and the glory of the LORD rises upon you. Isa 60:1"</p>
-          <span class="amharic">ብርሃንሽ መጥቶአልና፥ የእግዚአብሔርም ክብር ወቶልሻልና ተነሺ፥ አብሪ።</span>
+          {{RICHATTR:FIELD:founder:body:rich-text:}}
+          <span class="amharic">{{FIELD:founder:amharic:string}}</span>
         </div>
         <div class="founder-contact">
-          <a href="mailto:DCMinistrypodcast@gmail.com">✉ DCMinistrypodcast@gmail.com</a>
-          <a href="tel:+19136362316">📞 +1 (913) 636-2316</a>
+          <a href="{{FIELD:founder:link_url:url}}">{{FIELD:founder:button:string}}</a>
+          <a href="{{FIELD:founder:link_url_2:url}}">{{FIELD:founder:button_2:string}}</a>
         </div>
         <div class="founder-socials">
-          <a href="https://www.instagram.com/kebedehelina/profilecard/?igsh=MXU4c3YwZWo0Z281aQ==" target="_blank" class="social-link">Instagram</a>
-          <a href="https://www.linkedin.com/in/helina-kebede-241a4684" target="_blank" class="social-link">LinkedIn</a>
-          <a href="https://invite.viber.com/?g=4wo1BIlc6U8KeNF19z65QJbPqwQs4n_x" target="_blank" class="social-link">Viber</a>
-          <a href="https://www.facebook.com/helina.kebede.9?mibextid=rS40aB7S9Ucbxw6v" target="_blank" class="social-link">Facebook</a>
+          <a href="{{FIELD:founder:link_url_3:url}}" target="_blank" class="social-link">{{FIELD:founder:social_link:string}}</a>
+          <a href="{{FIELD:founder:link_url_4:url}}" target="_blank" class="social-link">{{FIELD:founder:social_link_2:string}}</a>
+          <a href="{{FIELD:founder:link_url_5:url}}" target="_blank" class="social-link">{{FIELD:founder:social_link_3:string}}</a>
+          <a href="{{FIELD:founder:link_url_6:url}}" target="_blank" class="social-link">{{FIELD:founder:social_link_4:string}}</a>
         </div>
       </div>
     </div>
@@ -864,41 +864,41 @@
 <!-- IMPACT / MENTORSHIP -->
 <section id="mentorship" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Our Reach</p>
-    <h2 class="section-title">Mentorship Programs</h2>
+    <p class="section-eyebrow">{{FIELD:mentorship:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:mentorship:section_title:string}}</h2>
     <div class="divider"></div>
-    <p class="section-lead">Faith-based and community-driven mentorship initiatives available in person or virtually. Our programs are designed to meet women where they are, offering flexibility and accessibility.</p>
+    {{RICHATTR:FIELD:mentorship:section_lead:rich-text:20636c6173733d2273656374696f6e2d6c65616422}}
 
     <div class="impact-stats">
       <div class="stat-block">
-        <div class="stat-number" id="stat1">50+</div>
-        <div class="stat-label">Women Empowered Through Skills Training</div>
+        <div class="stat-number" id="stat1">{{FIELD:mentorship:stat1:number}}+</div>
+        <div class="stat-label">{{FIELD:mentorship:stat_label:string}}</div>
       </div>
       <div class="stat-block">
-        <div class="stat-number" id="stat2">5+</div>
-        <div class="stat-label">Small Businesses Successfully Launched</div>
+        <div class="stat-number" id="stat2">{{FIELD:mentorship:stat2:number}}+</div>
+        <div class="stat-label">{{FIELD:mentorship:stat_label_2:string}}</div>
       </div>
       <div class="stat-block">
-        <div class="stat-number" id="stat3">120+</div>
-        <div class="stat-label">Mothers and Newborns Supported</div>
+        <div class="stat-number" id="stat3">{{FIELD:mentorship:stat3:number}}+</div>
+        <div class="stat-label">{{FIELD:mentorship:stat_label_3:string}}</div>
       </div>
     </div>
 
     <div class="mentorship-content">
       <div class="mentorship-text">
-        <h3>Mentorship for Women</h3>
-        <p>We believe every woman has unique gifts and talents. Our program offers holistic mentorship — supporting women in all areas of life so they can discover their purpose, grow with confidence, and reach their full potential.</p>
-        <p>We focus on building a supportive community that empowers women to thrive through monthly meetings, special classes, and book club discussions.</p>
-        <a href="https://invite.viber.com/?g=4wo1BIlc6U8KeNF19z65QJbPqwQs4n_x" target="_blank" class="viber-cta">📱 Join Our Viber Community</a>
+        <h3>{{FIELD:mentorship:subheading:string}}</h3>
+        {{RICHATTR:FIELD:mentorship:body:rich-text:}}
+        {{RICHATTR:FIELD:mentorship:body_2:rich-text:}}
+        <a href="{{FIELD:mentorship:link_url:url}}" target="_blank" class="viber-cta">{{FIELD:mentorship:viber_cta:string}}</a>
       </div>
       <div class="partner-box">
-        <h4>In Partnership With Enat Bank &amp; Enkuwa Tabra</h4>
+        <h4>{{FIELD:mentorship:subheading_2:string}}</h4>
         <ul>
-          <li>Small, low-interest loans to launch or grow women-led businesses</li>
-          <li>Mentorship for business guidance and confidence building</li>
-          <li>Training in financial literacy and personal development</li>
+          <li>{{FIELD:mentorship:bullet:string}}</li>
+          <li>{{FIELD:mentorship:bullet_2:string}}</li>
+          <li>{{FIELD:mentorship:bullet_3:string}}</li>
         </ul>
-        <p style="margin-top:20px; font-size:0.85rem; color:rgba(255,255,255,0.65); line-height:1.75;">Through our program, women gain the tools to achieve financial independence, support their families, and become agents of change in their communities.</p>
+        {{RICHATTR:FIELD:mentorship:body_3:rich-text:207374796c653d226d617267696e2d746f703a323070783b20666f6e742d73697a653a302e383572656d3b20636f6c6f723a72676261283235352c3235352c3235352c302e3635293b206c696e652d6865696768743a312e37353b22}}
       </div>
     </div>
   </div>
@@ -907,47 +907,16 @@
 <!-- FUNDRAISING -->
 <section id="fundraising" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Campaigns &amp; Outreach</p>
-    <h2 class="section-title">Fundraising Campaigns</h2>
+    <p class="section-eyebrow">{{FIELD:fundraising:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:fundraising:section_title:string}}</h2>
     <div class="divider"></div>
-    <p class="section-lead">We actively raise funds to support women's training and healthcare initiatives in Ethiopia.</p>
+    {{RICHATTR:FIELD:fundraising:section_lead:rich-text:20636c6173733d2273656374696f6e2d6c65616422}}
 
     <div class="fund-grid">
-      <div class="fund-card">
-        <img src="images/fund.jpg" alt="Women receiving business training"/>
-        <div class="fund-card-body"><p>Donations given at Ghandi Hospital</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/zaw.jpg" alt="Small business owners in Ethiopia"/>
-        <div class="fund-card-body"><p>Providing hope for women at hospitals through donations</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund2.jpg" alt="Healthcare outreach in rural Ethiopia"/>
-        <div class="fund-card-body"><p>Healthcare outreach in rural Ethiopia</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund4.jpg" alt="Financial literacy workshop"/>
-        <div class="fund-card-body"><p>Hospital donation distributions for women in need</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund5.jpg" alt="Community gathering and empowerment"/>
-        <div class="fund-card-body"><p>Donations given at hospitals for those in need</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund6.jpg" alt="Women-led market stalls"/>
-        <div class="fund-card-body"><p>Donations given at hospitals for those in need</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund7.jpg" alt="Training program graduation"/>
-        <div class="fund-card-body"><p>Hospital donations distribution</p></div>
-      </div>
-      <div class="fund-card">
-        <img src="images/fund8.jpg" alt="Entrepreneurship coaching session"/>
-        <div class="fund-card-body"><p>Gathered donations distributed to hospitals</p></div>
-      </div>
+      {{FIELD:fundraising:items:list}}
     </div>
     <div style="text-align:center; margin-top:40px;">
-      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">Support a Campaign</a>
+      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">{{FIELD:fundraising:btn_primary:string}}</a>
     </div>
   </div>
 </section>
@@ -955,39 +924,39 @@
 <!-- DONATE -->
 <section id="donate" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Give</p>
-    <h2 class="section-title">Your Giving Creates Change</h2>
+    <p class="section-eyebrow">{{FIELD:donate:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:donate:section_title:string}}</h2>
     <div class="divider"></div>
     <div class="donate-layout">
       <div>
-        <img class="donate-photo" src="images/granhdidonate.jpg" alt="Ghandi Hospital Donation – January 2025"/>
-        <p style="font-size:0.8rem; color:var(--text-light); margin-top:12px; font-style:italic;">Ghandi Hospital Donation – January 2025. A moment captured during our outreach at Ghandi Memorial Hospital.</p>
+        <img class="donate-photo" src="{{FIELD:donate:photo:image}}" alt="{{FIELD:donate:photo_alt:string}}"/>
+        {{RICHATTR:FIELD:donate:body:rich-text:207374796c653d22666f6e742d73697a653a302e3872656d3b20636f6c6f723a766172282d2d746578742d6c69676874293b206d617267696e2d746f703a313270783b20666f6e742d7374796c653a6974616c69633b22}}
         <div style="margin-top:28px;">
-          <iframe class="video-embed" src="https://drive.google.com/file/d/1HBvdBZMYia_WCrpoTWZk-LsW23d7aMOe/preview" allow="autoplay" title="Ghandi Hospital donation video"></iframe>
-          <p style="font-size:0.8rem; color:var(--text-light); margin-top:8px; font-style:italic;">Video: Distribution of donated supplies to patients and staff at Ghandi Memorial Hospital</p>
+          <iframe class="video-embed" src="{{FIELD:donate:video_url:video}}" allow="autoplay" title="Ghandi Hospital donation video"></iframe>
+          {{RICHATTR:FIELD:donate:body_2:rich-text:207374796c653d22666f6e742d73697a653a302e3872656d3b20636f6c6f723a766172282d2d746578742d6c69676874293b206d617267696e2d746f703a3870783b20666f6e742d7374796c653a6974616c69633b22}}
         </div>
       </div>
       <div class="donate-text">
-        <h3>How You Can Help</h3>
-        <p>Your contributions create real change. Every donation supports a woman's journey to empowerment and a child's hope for the future. Become a change-maker today.</p>
+        <h3>{{FIELD:donate:subheading:string}}</h3>
+        {{RICHATTR:FIELD:donate:body_3:rich-text:}}
         <div class="donate-ways">
           <div class="donate-way">
             <div class="donate-way-icon">💛</div>
             <div class="donate-way-text">
-              <strong>Make a One-Time or Monthly Gift</strong>
-              <p>Every amount counts and directly supports education, healthcare, and economic programs.</p>
+              <strong>{{FIELD:donate:label:string}}</strong>
+              {{RICHATTR:FIELD:donate:body_4:rich-text:}}
             </div>
           </div>
           <div class="donate-way">
             <div class="donate-way-icon">📢</div>
             <div class="donate-way-text">
-              <strong>Spread the Word</strong>
-              <p>Share our mission with friends and family on social media to expand our impact.</p>
+              <strong>{{FIELD:donate:label_2:string}}</strong>
+              {{RICHATTR:FIELD:donate:body_5:rich-text:}}
             </div>
           </div>
         </div>
-        <p style="font-size:0.95rem; font-weight:500; color:var(--navy); margin-bottom:24px;">Together, we can empower women, uplift families, and transform communities — one donation at a time.</p>
-        <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">Donate via PayPal</a>
+        {{RICHATTR:FIELD:donate:body_6:rich-text:207374796c653d22666f6e742d73697a653a302e393572656d3b20666f6e742d7765696768743a3530303b20636f6c6f723a766172282d2d6e617679293b206d617267696e2d626f74746f6d3a323470783b22}}
+        <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary">{{FIELD:donate:btn_primary:string}}</a>
       </div>
     </div>
   </div>
@@ -996,39 +965,15 @@
 <!-- PROGRAMS -->
 <section id="programs" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">January 2025 Outreach</p>
-    <h2 class="section-title">Our Programs in Action</h2>
+    <p class="section-eyebrow">{{FIELD:programs:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:programs:section_title:string}}</h2>
     <div class="divider" style="background:var(--gold-light);"></div>
-    <p class="section-lead">At the beginning of 2025, our team proudly organized a meaningful donation event at Ghandi Memorial Hospital in Addis Ababa.</p>
+    {{RICHATTR:FIELD:programs:section_lead:rich-text:20636c6173733d2273656374696f6e2d6c65616422}}
     <div class="program-intro">
-      <p>This initiative provided essential supplies, food, and emotional support to women and children in need. Below are video highlights of our January 2025 outreach, including hospital donations, community mentorship programs, and personal stories of impact.</p>
+      {{RICHATTR:FIELD:programs:body:rich-text:}}
     </div>
     <div class="program-videos">
-      <div class="program-video-block">
-        <iframe src="https://drive.google.com/file/d/1SDqOdNqo1DvJ0ydUfOaw1E3vzjkF7dSz/preview" allow="autoplay" title="Donation Arrival Celebration"></iframe>
-        <h4>Donation Arrival Celebration</h4>
-        <p>Footage of our team arriving at Ghandi Memorial Hospital and preparing supplies.</p>
-      </div>
-      <div class="program-video-block">
-        <iframe src="https://drive.google.com/file/d/1uFs9beDrcY5XYkMenAV0rxKFu8Nf7Nri/preview" allow="autoplay" title="Donations in Action"></iframe>
-        <h4>Donations in Action</h4>
-        <p>Distributing clothing, food, and care packages to patients and families.</p>
-      </div>
-      <div class="program-video-block">
-        <iframe src="https://drive.google.com/file/d/1mxj6OOA96FqFlpvQ_cE26AwyNL8OMHew/preview" allow="autoplay" title="Voices from the Community"></iframe>
-        <h4>Voices from the Community</h4>
-        <p>Heartfelt testimonies from those impacted by our hospital outreach.</p>
-      </div>
-      <div class="program-video-block">
-        <iframe src="https://drive.google.com/file/d/1GcjczZjf7Vjdql3TllBzkoBrN95n4gW2/preview" allow="autoplay" title="Donations Distribution at Gandhi Hospital"></iframe>
-        <h4>Donations Distribution at Gandhi Hospital</h4>
-        <p>Highlights from our mentorship and life-skills workshops with local youth.</p>
-      </div>
-      <div class="program-video-block">
-        <iframe src="https://drive.google.com/file/d/1AHGwIn5SdjliWkLOEagw1a3DQx70dWuk/preview" allow="autoplay" title="Looking Ahead"></iframe>
-        <h4>Looking Ahead</h4>
-        <p>A message from our volunteers and leaders on future initiatives in 2025.</p>
-      </div>
+      {{FIELD:programs:items:list}}
     </div>
   </div>
 </section>
@@ -1036,40 +981,11 @@
 <!-- GALLERY -->
 <section id="gallery" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Community</p>
-    <h2 class="section-title">Community Gallery</h2>
+    <p class="section-eyebrow">{{FIELD:gallery:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:gallery:section_title:string}}</h2>
     <div class="divider"></div>
     <div class="gallery-grid">
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0026.jpg" alt="Women gathered in a mentorship circle"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0013.jpg" alt="Small group discussion with local women"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0040.jpg" alt="Three smiling women together"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0035.jpg" alt="Training session inside a sewing facility"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0018.jpg" alt="Team with donated food and supplies"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0027.jpg" alt="Two women hugging and smiling"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0011.jpg" alt="Group photo outside community buildings"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0043.jpg" alt="Workshop with participants seated in a circle"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0015.jpg" alt="Donation items prepared for distribution"/>
-      </div>
-      <div class="gallery-item">
-        <img src="images/gallery/IMG-20250821-WA0034.jpg" alt="Donation items prepared for distribution"/>
-      </div>
+      {{FIELD:gallery:items:list}}
     </div>
   </div>
 </section>
@@ -1077,18 +993,18 @@
 <!-- PODCAST -->
 <section id="podcast" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Listen &amp; Watch</p>
-    <h2 class="section-title">Our Podcast</h2>
+    <p class="section-eyebrow">{{FIELD:podcast:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:podcast:section_title:string}}</h2>
     <div class="divider"></div>
     <div class="podcast-layout">
       <div class="podcast-text">
-        <h3>Inspiration for Your Journey</h3>
-        <p>This podcast is designed to inspire, empower, and motivate individuals to unlock their full potential and live their best lives. Through enhancing self-awareness, shifting perspectives, and reshaping thought patterns, we challenge conventional norms to help you create lasting positive change.</p>
-        <p style="font-size:0.85rem; color:var(--text-light);">Real-life stories of hope — testimonials sharing the impact of your support — coming soon.</p>
-        <a href="https://www.youtube.com/channel/UCHU_UMzr0U5KXjmA7jCEbqg" target="_blank" class="yt-link">▶ Watch on YouTube</a>
+        <h3>{{FIELD:podcast:subheading:string}}</h3>
+        {{RICHATTR:FIELD:podcast:body:rich-text:}}
+        {{RICHATTR:FIELD:podcast:body_2:rich-text:207374796c653d22666f6e742d73697a653a302e383572656d3b20636f6c6f723a766172282d2d746578742d6c69676874293b22}}
+        <a href="{{FIELD:podcast:link_url:url}}" target="_blank" class="yt-link">{{FIELD:podcast:yt_link:string}}</a>
       </div>
       <div>
-        <iframe class="video-embed" src="https://www.youtube.com/embed/J8BdOxsP8qE" title="DCM Podcast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe class="video-embed" src="{{FIELD:podcast:video_url:video}}" title="DCM Podcast" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
     </div>
   </div>
@@ -1097,34 +1013,34 @@
 <!-- WHO WE ARE -->
 <section id="who" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Our Story</p>
-    <h2 class="section-title">Who We Are</h2>
+    <p class="section-eyebrow">{{FIELD:who:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:who:section_title:string}}</h2>
     <div class="divider" style="background:var(--gold-light);"></div>
     <div class="who-grid">
-      <img class="who-img" src="images/who.jpg" alt="Empowered women in Ethiopia and a community mentor session in the U.S."/>
+      <img class="who-img" src="{{FIELD:who:photo:image}}" alt="{{FIELD:who:photo_alt:string}}"/>
       <div class="who-text">
-        <p>We are a nonprofit organization dedicated to uplifting impoverished women in Ethiopia and mentoring underserved communities in the United States. Our mission is grounded in compassion, education, spiritual growth, and economic empowerment.</p>
-        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold-light); margin:24px 0 12px;">What Makes Us Different</h3>
+        {{RICHATTR:FIELD:who:body:rich-text:}}
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold-light); margin:24px 0 12px;">{{FIELD:who:subheading:string}}</h3>
         <div class="who-features">
-          <div class="who-feature"><div class="who-feature-dot"></div><p>Faith-led programs that build both personal and spiritual growth</p></div>
-          <div class="who-feature"><div class="who-feature-dot"></div><p>Education-focused initiatives tailored for long-term impact</p></div>
-          <div class="who-feature"><div class="who-feature-dot"></div><p>Community partnerships that create lasting change</p></div>
-          <div class="who-feature"><div class="who-feature-dot"></div><p>Supportive mentoring relationships across generations</p></div>
+          <div class="who-feature"><div class="who-feature-dot"></div>{{RICHATTR:FIELD:who:body_2:rich-text:}}</div>
+          <div class="who-feature"><div class="who-feature-dot"></div>{{RICHATTR:FIELD:who:body_3:rich-text:}}</div>
+          <div class="who-feature"><div class="who-feature-dot"></div>{{RICHATTR:FIELD:who:body_4:rich-text:}}</div>
+          <div class="who-feature"><div class="who-feature-dot"></div>{{RICHATTR:FIELD:who:body_5:rich-text:}}</div>
         </div>
       </div>
     </div>
     <div class="who-serve-grid">
       <div class="who-serve-card">
-        <h4>🇪🇹 Where We Serve in Ethiopia</h4>
-        <p>We focus on rural women — supporting education, literacy, and entrepreneurship. Our economic empowerment programs help women start businesses and build sustainable livelihoods.</p>
+        <h4>{{FIELD:who:subheading_2:string}}</h4>
+        {{RICHATTR:FIELD:who:body_6:rich-text:}}
       </div>
       <div class="who-serve-card">
-        <h4>🇺🇸 Where We Serve in the United States</h4>
-        <p>We support immigrant and underserved communities with mentorship, leadership programs, and life skills — helping women find their footing and flourish.</p>
+        <h4>{{FIELD:who:subheading_3:string}}</h4>
+        {{RICHATTR:FIELD:who:body_7:rich-text:}}
       </div>
     </div>
     <div class="who-quote">
-      <p>"Together, we are building a legacy of strength, dignity, and opportunity for women and families around the world."</p>
+      {{RICHATTR:FIELD:who:body_8:rich-text:}}
     </div>
   </div>
 </section>
@@ -1132,45 +1048,45 @@
 <!-- GET INVOLVED -->
 <section id="involve" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Take Action</p>
-    <h2 class="section-title">Get Involved</h2>
+    <p class="section-eyebrow">{{FIELD:involve:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:involve:section_title:string}}</h2>
     <div class="divider"></div>
     <div class="involve-intro">
-      <img class="involve-img" src="images/involvedethiopia.jpg" alt="Volunteers and mentors working together to support communities"/>
+      <img class="involve-img" src="{{FIELD:involve:photo:image}}" alt="{{FIELD:involve:photo_alt:string}}"/>
       <div class="involve-text">
-        <p>Join us in our mission to uplift women, empower communities, and foster sustainable change in Ethiopia and the United States. Your involvement can make a real difference. Here are several ways you can participate:</p>
+        {{RICHATTR:FIELD:involve:body:rich-text:}}
       </div>
     </div>
     <div class="involve-steps">
       <div class="involve-step">
         <div class="involve-step-num">1</div>
-        <h4>Make a Donation</h4>
-        <p>Your financial contribution funds scholarships, mentorship programs, vocational training, and faith-based outreach.</p>
+        <h4>{{FIELD:involve:subheading:string}}</h4>
+        {{RICHATTR:FIELD:involve:body_2:rich-text:}}
       </div>
       <div class="involve-step">
         <div class="involve-step-num">2</div>
-        <h4>Volunteer</h4>
-        <p>Whether it's community outreach, virtual mentoring, or event support, we welcome volunteers of all backgrounds.</p>
+        <h4>{{FIELD:involve:subheading_2:string}}</h4>
+        {{RICHATTR:FIELD:involve:body_3:rich-text:}}
       </div>
       <div class="involve-step">
         <div class="involve-step-num">3</div>
-        <h4>Become a Mentor</h4>
-        <p>Share your experiences and guide others through our structured mentorship program.</p>
+        <h4>{{FIELD:involve:subheading_3:string}}</h4>
+        {{RICHATTR:FIELD:involve:body_4:rich-text:}}
       </div>
       <div class="involve-step">
         <div class="involve-step-num">4</div>
-        <h4>Partner With Us</h4>
-        <p>We welcome collaborations with churches, nonprofits, and businesses on events, sponsorships, or program development.</p>
+        <h4>{{FIELD:involve:subheading_4:string}}</h4>
+        {{RICHATTR:FIELD:involve:body_5:rich-text:}}
       </div>
       <div class="involve-step">
         <div class="involve-step-num">5</div>
-        <h4>Spread the Word</h4>
-        <p>Follow us on social media and help us reach more women and communities in need.</p>
+        <h4>{{FIELD:involve:subheading_5:string}}</h4>
+        {{RICHATTR:FIELD:involve:body_6:rich-text:}}
       </div>
     </div>
     <div style="text-align:center; margin-top:48px;">
-      <p style="font-size:1rem; font-weight:500; color:var(--text-mid); margin-bottom:20px;">Ready to take the next step?</p>
-      <a href="#contact" class="btn-primary">Contact Us to Get Started</a>
+      {{RICHATTR:FIELD:involve:body_7:rich-text:207374796c653d22666f6e742d73697a653a3172656d3b20666f6e742d7765696768743a3530303b20636f6c6f723a766172282d2d746578742d6d6964293b206d617267696e2d626f74746f6d3a323070783b22}}
+      <a href="#contact" class="btn-primary">{{FIELD:involve:btn_primary:string}}</a>
     </div>
   </div>
 </section>
@@ -1178,45 +1094,45 @@
 <!-- CONTACT -->
 <section id="contact" class="tab-section tab-section">
   <div class="section-inner">
-    <p class="section-eyebrow">Reach Out</p>
-    <h2 class="section-title">Contact Us</h2>
+    <p class="section-eyebrow">{{FIELD:contact:section_eyebrow:string}}</p>
+    <h2 class="section-title">{{FIELD:contact:section_title:string}}</h2>
     <div class="divider" style="background:var(--gold-light);"></div>
     <div class="contact-grid">
       <div class="contact-info">
         <div class="contact-item">
           <div>
-            <div class="contact-label">Phone</div>
-            <div class="contact-value"><a href="tel:+19136362316">+1 (913) 636-2316</a></div>
+            <div class="contact-label">{{FIELD:contact:contact_label:string}}</div>
+            <div class="contact-value"><a href="{{FIELD:contact:link_url:url}}">{{FIELD:contact:button:string}}</a></div>
           </div>
         </div>
         <div class="contact-item">
           <div>
-            <div class="contact-label">Email</div>
-            <div class="contact-value"><a href="mailto:DCMinistrypodcast@gmail.com">DCMinistrypodcast@gmail.com</a></div>
+            <div class="contact-label">{{FIELD:contact:contact_label_2:string}}</div>
+            <div class="contact-value"><a href="{{FIELD:contact:link_url_2:url}}">{{FIELD:contact:button_2:string}}</a></div>
           </div>
         </div>
         <div class="contact-item">
           <div>
-            <div class="contact-label">Follow Us</div>
+            <div class="contact-label">{{FIELD:contact:contact_label_3:string}}</div>
             <div class="follow-links">
-              <a href="https://www.facebook.com/helina.kebede.9?mibextid=rS40aB7S9Ucbxw6v" target="_blank" class="follow-link">Facebook</a>
-              <a href="https://www.instagram.com/kebedehelina/profilecard/?igsh=MXU4c3YwZWo0Z281aQ==" target="_blank" class="follow-link">Instagram</a>
-              <a href="https://www.linkedin.com/in/helina-kebede-241a4684" target="_blank" class="follow-link">LinkedIn</a>
-              <a href="https://www.youtube.com/channel/UCHU_UMzr0U5KXjmA7jCEbqg" target="_blank" class="follow-link">YouTube</a>
+              <a href="{{FIELD:contact:link_url_3:url}}" target="_blank" class="follow-link">{{FIELD:contact:follow_link:string}}</a>
+              <a href="{{FIELD:contact:link_url_4:url}}" target="_blank" class="follow-link">{{FIELD:contact:follow_link_2:string}}</a>
+              <a href="{{FIELD:contact:link_url_5:url}}" target="_blank" class="follow-link">{{FIELD:contact:follow_link_3:string}}</a>
+              <a href="{{FIELD:contact:link_url_6:url}}" target="_blank" class="follow-link">{{FIELD:contact:follow_link_4:string}}</a>
             </div>
           </div>
         </div>
       </div>
       <div>
         <div class="subscribe-form">
-          <label for="subscribe-email">Stay Connected — Subscribe for Updates</label>
+          <label for="subscribe-email">{{FIELD:contact:label:string}}</label>
           <div class="subscribe-input-row">
             <input class="subscribe-input" id="subscribe-email" type="email" placeholder="Your email address" autocomplete="email"/>
             <button class="subscribe-btn" type="button">Subscribe</button>
           </div>
         </div>
         <div style="margin-top:36px;">
-          <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary" style="width:100%; text-align:center; display:block;">Make a Donation</a>
+          <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="btn-primary" style="width:100%; text-align:center; display:block;">{{FIELD:contact:btn_primary:string}}</a>
         </div>
       </div>
     </div>
@@ -1228,10 +1144,10 @@
   <div class="footer-cta-strip">
     <div class="footer-cta-inner">
       <div>
-        <h3>Partner with Deborah Circle Ministry to empower women and communities.</h3>
-        <p>Your support helps provide mentorship, maternal support, hospital outreach, and economic empowerment programs for women and families.</p>
+        <h3>{{FIELD:footer:subheading:string}}</h3>
+        {{RICHATTR:FIELD:footer:body:rich-text:}}
       </div>
-      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="footer-cta-btn">Donate Now →</a>
+      <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank" class="footer-cta-btn">{{FIELD:footer:footer_cta_btn:string}}</a>
     </div>
   </div>
 
@@ -1245,73 +1161,73 @@
             <span>Faith · Empowerment · Transformation</span>
           </div>
         </div>
-        <p class="footer-about">Deborah Circle Ministry is a faith-based nonprofit serving women in Ethiopia and underserved communities in the United States through mentorship, training, care, and opportunity.</p>
+        {{RICHATTR:FIELD:footer:footer_about:rich-text:20636c6173733d22666f6f7465722d61626f757422}}
         <div class="footer-badges">
-          <span class="footer-badge">501(c)(3) Nonprofit</span>
-          <span class="footer-badge">Kansas, USA</span>
-          <span class="footer-badge">Serving Ethiopia &amp; USA</span>
+          <span class="footer-badge">{{FIELD:footer:footer_badge:string}}</span>
+          <span class="footer-badge">{{FIELD:footer:footer_badge_2:string}}</span>
+          <span class="footer-badge">{{FIELD:footer:footer_badge_3:string}}</span>
         </div>
       </div>
 
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h4>{{FIELD:footer:subheading_2:string}}</h4>
         <ul class="footer-links">
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#vision">Vision &amp; Mission</a></li>
-          <li><a href="#founder">Founder</a></li>
-          <li><a href="#mentorship">Mentorship</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#podcast">Podcast</a></li>
+          <li><a href="#about">{{FIELD:footer:button:string}}</a></li>
+          <li><a href="#vision">{{FIELD:footer:button_2:string}}</a></li>
+          <li><a href="#founder">{{FIELD:footer:button_3:string}}</a></li>
+          <li><a href="#mentorship">{{FIELD:footer:button_4:string}}</a></li>
+          <li><a href="#gallery">{{FIELD:footer:button_5:string}}</a></li>
+          <li><a href="#podcast">{{FIELD:footer:button_6:string}}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Programs</h4>
+        <h4>{{FIELD:footer:subheading_3:string}}</h4>
         <ul class="footer-links">
-          <li><a href="#fundraising">Fundraising Campaigns</a></li>
-          <li><a href="#donate">Giving &amp; Donations</a></li>
-          <li><a href="#programs">Programs in Action</a></li>
-          <li><a href="#who">Who We Serve</a></li>
-          <li><a href="#involve">Get Involved</a></li>
-          <li><a href="https://invite.viber.com/?g=4wo1BIlc6U8KeNF19z65QJbPqwQs4n_x" target="_blank">Join Viber Community</a></li>
+          <li><a href="#fundraising">{{FIELD:footer:button_7:string}}</a></li>
+          <li><a href="#donate">{{FIELD:footer:button_8:string}}</a></li>
+          <li><a href="#programs">{{FIELD:footer:button_9:string}}</a></li>
+          <li><a href="#who">{{FIELD:footer:button_10:string}}</a></li>
+          <li><a href="#involve">{{FIELD:footer:button_11:string}}</a></li>
+          <li><a href="{{FIELD:footer:link_url:url}}" target="_blank">{{FIELD:footer:button_12:string}}</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Contact</h4>
+        <h4>{{FIELD:footer:subheading_4:string}}</h4>
         <div class="footer-contact-list">
           <div class="footer-contact-item">
             <span class="footer-contact-icon">✉</span>
             <div>
-              <div class="footer-contact-label">Email</div>
-              <div class="footer-contact-value"><a href="mailto:DCMinistrypodcast@gmail.com">DCMinistrypodcast@gmail.com</a></div>
+              <div class="footer-contact-label">{{FIELD:footer:footer_contact_label:string}}</div>
+              <div class="footer-contact-value"><a href="{{FIELD:footer:link_url_2:url}}">{{FIELD:footer:button_13:string}}</a></div>
             </div>
           </div>
           <div class="footer-contact-item">
             <span class="footer-contact-icon">☎</span>
             <div>
-              <div class="footer-contact-label">Phone</div>
-              <div class="footer-contact-value"><a href="tel:+19136362316">+1 (913) 636-2316</a></div>
+              <div class="footer-contact-label">{{FIELD:footer:footer_contact_label_2:string}}</div>
+              <div class="footer-contact-value"><a href="{{FIELD:footer:link_url_3:url}}">{{FIELD:footer:button_14:string}}</a></div>
             </div>
           </div>
           <div class="footer-contact-item">
             <span class="footer-contact-icon">⌂</span>
             <div>
-              <div class="footer-contact-label">Headquartered</div>
-              <div class="footer-contact-value">Kansas, United States</div>
+              <div class="footer-contact-label">{{FIELD:footer:footer_contact_label_3:string}}</div>
+              <div class="footer-contact-value">{{FIELD:footer:footer_contact_value:string}}</div>
             </div>
           </div>
         </div>
 
         <div class="footer-socials" aria-label="Social links">
-          <a href="https://www.facebook.com/helina.kebede.9?mibextid=rS40aB7S9Ucbxw6v" target="_blank" title="Facebook">FB</a>
-          <a href="https://www.instagram.com/kebedehelina/profilecard/?igsh=MXU4c3YwZWo0Z281aQ==" target="_blank" title="Instagram">IG</a>
-          <a href="https://www.linkedin.com/in/helina-kebede-241a4684" target="_blank" title="LinkedIn">IN</a>
-          <a href="https://www.youtube.com/channel/UCHU_UMzr0U5KXjmA7jCEbqg" target="_blank" title="YouTube">YT</a>
+          <a href="{{FIELD:footer:link_url_4:url}}" target="_blank" title="Facebook">{{FIELD:footer:button_15:string}}</a>
+          <a href="{{FIELD:footer:link_url_5:url}}" target="_blank" title="Instagram">{{FIELD:footer:button_16:string}}</a>
+          <a href="{{FIELD:footer:link_url_6:url}}" target="_blank" title="LinkedIn">{{FIELD:footer:button_17:string}}</a>
+          <a href="{{FIELD:footer:link_url_7:url}}" target="_blank" title="YouTube">{{FIELD:footer:button_18:string}}</a>
         </div>
 
         <div class="footer-newsletter">
-          <p>Stay connected with ministry updates, campaigns, and community impact stories.</p>
+          {{RICHATTR:FIELD:footer:body_2:rich-text:}}
           <div class="footer-newsletter-row">
             <input type="email" placeholder="Email address" aria-label="Email address"/>
             <button type="button">Join</button>
@@ -1325,9 +1241,9 @@
     <div class="footer-bottom-inner">
       <div>© 2025 Deborah Circle Ministry. Registered 501(c)(3) Nonprofit. All rights reserved.</div>
       <div class="footer-bottom-links">
-        <a href="#contact">Contact</a>
-        <a href="#involve">Volunteer</a>
-        <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank">Donate</a>
+        <a href="#contact">{{FIELD:footer:button_19:string}}</a>
+        <a href="#involve">{{FIELD:footer:button_20:string}}</a>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=HQXMBN5PS3Q4E" target="_blank">{{FIELD:footer:button_21:string}}</a>
       </div>
     </div>
   </div>
@@ -1424,9 +1340,9 @@
   const statsObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        animateCounter(document.getElementById('stat1'), 50, 1200, '+');
-        animateCounter(document.getElementById('stat2'), 5, 1200, '+');
-        animateCounter(document.getElementById('stat3'), 120, 1200, '+');
+        animateCounter(document.getElementById('stat1'), parseInt(document.getElementById('stat1').textContent, 10), 1200, '+');
+        animateCounter(document.getElementById('stat2'), parseInt(document.getElementById('stat2').textContent, 10), 1200, '+');
+        animateCounter(document.getElementById('stat3'), parseInt(document.getElementById('stat3').textContent, 10), 1200, '+');
         statsObserver.disconnect();
       }
     });
