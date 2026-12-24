@@ -44,8 +44,11 @@ with TemporaryDirectory() as tmp:
             assert page.locator("#about").is_visible()
             page.wait_for_load_state("load")
             for image in page.locator("#about img").all():
-                image.scroll_into_view_if_needed()
-                # Lazy images can start loading only once visible on mobile.
+                # Hidden desktop-only photos cannot be scrolled into view on mobile.
+                if image.is_visible():
+                    image.scroll_into_view_if_needed()
+                else:
+                    image.evaluate("(i)=>{i.loading='eager'}")
                 image.evaluate("(i)=>i.decode()")
                 assert image.evaluate("(i)=>i.complete && i.naturalWidth>0")
             for section in ["vision","founder","mentorship","fundraising","programs","gallery","podcast","contact","donate","who","involve"]:
