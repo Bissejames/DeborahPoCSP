@@ -43,7 +43,11 @@ with TemporaryDirectory() as tmp:
             page.locator("#about.active-section").wait_for()
             assert page.locator("#about").is_visible()
             page.wait_for_load_state("load")
-            assert page.locator("#about img").evaluate_all("(imgs)=>imgs.every(i=>i.complete && i.naturalWidth>0)")
+            for image in page.locator("#about img").all():
+                image.scroll_into_view_if_needed()
+                # Lazy images can start loading only once visible on mobile.
+                image.evaluate("(i)=>i.decode()")
+                assert image.evaluate("(i)=>i.complete && i.naturalWidth>0")
             for section in ["vision","founder","mentorship","fundraising","programs","gallery","podcast","contact","donate","who","involve"]:
                 page.goto(url+"#"+section,wait_until="domcontentloaded")
                 # Hash-only navigation does not trigger DOMContentLoaded; call click flow through original page script.
@@ -59,7 +63,10 @@ with TemporaryDirectory() as tmp:
             page.get_by_role("heading",name="QA preview page",exact=True).wait_for()
             page.wait_for_load_state("load")
             assert page.locator(".entry-content strong").inner_text()=="Sample text"
-            assert page.locator(".entry-content img").evaluate("(i)=>i.complete && i.naturalWidth>0")
+            image=page.locator(".entry-content img")
+            image.scroll_into_view_if_needed()
+            image.evaluate("(i)=>i.decode()")
+            assert image.evaluate("(i)=>i.complete && i.naturalWidth>0")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             page.goto(url+"news/",wait_until="domcontentloaded")
             page.get_by_role("link",name="QA article").click()
