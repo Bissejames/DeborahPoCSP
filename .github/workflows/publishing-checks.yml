@@ -1,0 +1,20 @@
+name: Publishing reliability checks
+on:
+  push:
+    branches: [phase3-publishing-reliability]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Run existing and publishing tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build publishable site
+        run: python3 scripts/build.py
