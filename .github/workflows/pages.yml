@@ -1,34 +1,151 @@
 name: Deploy to GitHub Pages
+run-name: ${{ inputs.mode == 'test-alerts' && 'Notification test' || 'Website publishing' }}
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Publish website or send a test email to both recipients
+        type: choice
+        options: [publish, test-alerts]
+        default: publish
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: github-pages
   cancel-in-progress: false
 
+env:
+  SITE_URL: https://bissejames.github.io/DeborahPoCSP
+  EDITOR_URL: https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main
+
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.mode != 'test-alerts'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    outputs:
+      failure_stage: ${{ steps.build.outcome == 'failure' && 'content' || steps.verify.outcome == 'failure' && 'verification' || 'deployment' }}
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first_deploy.outputs.page_url || steps.retry_deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Check this is still the latest saved update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::A newer update exists. Do not redeploy an older version; run publishing from current main."
+            exit 1
+          fi
       - uses: actions/configure-pages@v5
       - name: Build site
+        id: build
         run: python3 scripts/build.py
-      - uses: actions/upload-pages-artifact@v4
+      - name: Prepare release checks
+        run: python3 scripts/publish_check.py prepare --base "$SITE_URL" --sha "$GITHUB_SHA" --expected "$RUNNER_TEMP/expected.json"
+      - name: Upload uniquely named package
+        id: upload
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
-      - uses: actions/deploy-pages@v4
-        id: deployment
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}-primary
+      - name: Retry upload once with a fresh name
+        if: steps.upload.outcome == 'failure'
+        id: upload_retry
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}-retry
+      - name: Wait for the artifact to become visible
+        id: artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id || steps.upload_retry.outputs.artifact_id }}
+          ARTIFACT_NAME: pages-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.upload.outcome == 'success' && 'primary' || 'retry' }}
+        run: |
+          set -eu
+          for attempt in $(seq 1 8); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" --jq .name | grep -Fxq "$ARTIFACT_NAME"; then
+              echo "name=$ARTIFACT_NAME" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Uploaded package did not become available."
+          exit 1
+      - name: Publish website
+        id: first_deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}
+          timeout: 300000
+      - name: Wait before retrying deployment
+        if: steps.first_deploy.outcome == 'failure'
+        run: sleep 20
+      - name: Retry publishing once
+        if: steps.first_deploy.outcome == 'failure'
+        id: retry_deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ steps.artifact.outputs.name }}
+          timeout: 300000
+      - name: Confirm published and unpublished routes on the live website
+        id: verify
+        run: python3 scripts/publish_check.py verify --base "$SITE_URL" --sha "$GITHUB_SHA" --expected "$RUNNER_TEMP/expected.json"
+      - name: Publishing result
+        if: always()
+        run: |
+          echo '### Website publishing' >> "$GITHUB_STEP_SUMMARY"
+          echo "Result: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Owner status page]($SITE_URL/publishing-status/)" >> "$GITHUB_STEP_SUMMARY"
+
+  notify:
+    needs: deploy
+    if: always() && github.ref == 'refs/heads/main' && (needs.deploy.result == 'failure' || inputs.mode == 'test-alerts')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check whether an alert is still relevant
+        id: relevant
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha || true)
+          if [ -z "$head" ] || [ "$head" = "$GITHUB_SHA" ] || [ "${{ inputs.mode }}" = "test-alerts" ]; then
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Update superseded by newer content; no obsolete failure alert."
+          fi
+      - name: Email Helina and administrator separately
+        if: steps.relevant.outputs.send == 'true'
+        env:
+          SMTP_HOST: ${{ secrets.PUBLISH_SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.PUBLISH_SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.PUBLISH_SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.PUBLISH_SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.PUBLISH_SMTP_FROM }}
+          OWNER_EMAIL: ${{ secrets.PUBLISH_OWNER_EMAIL }}
+          ADMIN_EMAIL: ${{ secrets.PUBLISH_ADMIN_EMAIL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          STATUS_URL: ${{ env.SITE_URL }}/publishing-status/
+          FAILURE_STAGE: ${{ needs.deploy.outputs.failure_stage }}
+          TEST_ALERT: ${{ inputs.mode == 'test-alerts' }}
+        run: python3 scripts/notify_publish.py

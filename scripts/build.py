@@ -220,7 +220,10 @@ def build(preview=False, output=None):
     dist.mkdir(parents=True);shutil.copytree(SITE/"images",dist/"images")
     for path,rendered in outputs.items():
         target=dist/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(rendered,encoding="utf-8")
-    print(f"Built {len(outputs)} pages in {dist}")
+    status_dir = SITE / "publishing-status"
+    if status_dir.exists():
+        shutil.copytree(status_dir, dist / "publishing-status")
+    print(f"Built {len(outputs)} content pages in {dist}")
 
 
 if __name__=="__main__":
