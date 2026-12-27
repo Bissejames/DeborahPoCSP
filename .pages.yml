@@ -11,6 +11,17 @@ media:
   rename: safe
   maxsize: 5MB
 content:
+- name: publishing_confirmation
+  label: Start here — Publishing checklist
+  type: file
+  path: editor/publishing-checklist.json
+  format: json
+  fields:
+  - name: workflow
+    label: Required steps for every update
+    type: text
+    readonly: true
+    description: '[Open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Complete the checklist before treating an update as finished.'
 - name: home
   label: Home
   type: file
@@ -19,7 +30,7 @@ content:
   fields:
   - name: hero_eyebrow
     label: Hero eyebrow — Faith · Empowerment · Transformation
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: hero_scripture
     label: Opening scripture
@@ -47,7 +58,7 @@ content:
   fields:
   - name: eyebrow
     label: Small heading
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: heading
     label: About heading
@@ -100,7 +111,7 @@ content:
   fields:
   - name: section_eyebrow
     label: Small heading
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: section_title
     label: Section heading
@@ -131,7 +142,7 @@ content:
   fields:
   - name: photo
     label: Photograph
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: image
     required: true
   - name: photo_alt
@@ -215,7 +226,7 @@ content:
   fields:
   - name: section_eyebrow
     label: Small heading
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: section_title
     label: Section heading
@@ -295,7 +306,7 @@ content:
   fields:
   - name: items
     label: Campaign photos
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: object
     list: true
     fields:
@@ -333,7 +344,7 @@ content:
   fields:
   - name: photo
     label: Photograph
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: image
     required: true
   - name: photo_alt
@@ -406,7 +417,7 @@ content:
   fields:
   - name: items
     label: Program videos
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: object
     list: true
     fields:
@@ -451,7 +462,7 @@ content:
   fields:
   - name: items
     label: Gallery photos
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: object
     list: true
     fields:
@@ -477,7 +488,7 @@ content:
   fields:
   - name: video_url
     label: Video embed URL
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
     required: true
   - name: section_eyebrow
@@ -516,7 +527,7 @@ content:
   fields:
   - name: photo
     label: Photograph
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: image
     required: true
   - name: photo_alt
@@ -594,7 +605,7 @@ content:
   fields:
   - name: photo
     label: Photograph
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: image
     required: true
   - name: photo_alt
@@ -675,7 +686,7 @@ content:
   fields:
   - name: section_eyebrow
     label: Small heading
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: section_title
     label: Section heading
@@ -745,7 +756,7 @@ content:
   fields:
   - name: subheading
     label: Subheading — Partner with Deborah Circle Ministry to em…
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
   - name: body
     label: Body — Your support helps provide mentorship, mat…
@@ -904,7 +915,7 @@ content:
   fields:
   - name: title
     label: Page title
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
     required: true
   - name: slug
@@ -913,7 +924,7 @@ content:
     required: true
   - name: published
     label: Publish to website
-    description: 'Turn off and save to remove this content. [Check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/) to confirm removal.'
+    description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
     type: boolean
     default: false
   - name: navigation
@@ -959,7 +970,7 @@ content:
   fields:
   - name: title
     label: Page title
-    description: 'After saving, [check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/). Saving does not mean the live website has updated yet.'
+    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
     required: true
   - name: slug
@@ -968,7 +979,7 @@ content:
     required: true
   - name: published
     label: Publish to website
-    description: 'Turn off and save to remove this content. [Check publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/) to confirm removal.'
+    description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
     type: boolean
     default: false
   - name: date

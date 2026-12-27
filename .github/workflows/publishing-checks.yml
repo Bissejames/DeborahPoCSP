@@ -1,7 +1,7 @@
 name: Publishing reliability checks
 on:
   push:
-    branches: [phase3-publishing-reliability]
+    branches: [phase3-publishing-reliability, phase4-publishing-confirmation]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -16,5 +16,7 @@ jobs:
           persist-credentials: false
       - name: Run existing and publishing tests
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Test owner confirmation workflow
+        run: node --test tests/test_confirmation.cjs
       - name: Build publishable site
         run: python3 scripts/build.py
