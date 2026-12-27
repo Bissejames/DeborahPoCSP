@@ -4,11 +4,13 @@ This change is for the non-production DeborahPoCSP site. The ministry production
 
 ## Helina: what to do after a save
 
-1. Make your change in [Pages CMS](https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main) and save once.
-2. Open [Publishing status](https://bissejames.github.io/DeborahPoCSP/publishing-status/) (also linked in the content editor).
-3. If it says publishing or waiting, wait a minute and select **Check again**. When it says **Website is up to date**, review the public site.
-4. If it says an update was not confirmed: your saved work should still be in the editor. Check the title, URL, date and photo descriptions; correct obvious problems and save once. If they look correct, contact the administrator and ask them to retry. Do not repeatedly toggle publication.
-5. For removal, only treat the removal as confirmed after a successful check. If an older page is still visible, contact the administrator promptly.
+1. Open the [publishing confirmation page](https://bissejames.github.io/DeborahPoCSP/publishing-status/) via the **Start here — Publishing checklist** entry in Pages CMS. Choose **Start editing** before your changes, or continue to checking if you already saved.
+2. Save once in Pages CMS, return to the status page, and wait for **Website is up to date**.
+3. Open and review the live website; check that removed content is gone.
+4. Select the review checkbox and **Confirm and finish**. The page rechecks the same successful release and records confirmation only in this browser. A subsequent save invalidates completion.
+5. If an update fails, correct obvious content issues and save once, or contact the administrator. Do not repeatedly toggle publishing.
+
+The checklist is a required operating procedure, not a restriction enforced inside Pages CMS. Pages CMS can save changes and leave the editor independently; the checklist cannot observe unsaved drafts or identify the individual author of a saved commit. It checks the current repository release, not an individual editor's private working copy.
 
 The status page is available after this branch is promoted. It reads public GitHub workflow status and the current release receipt, independently of whether later deployments succeed. If GitHub or the status API is unavailable, or the site itself is unreachable, the page cannot confirm the status.
 

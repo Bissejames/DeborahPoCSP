@@ -2,50 +2,149 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Website publishing status | Deborah Circle Ministry</title>
+<meta name="robots" content="noindex,nofollow"><title>Confirm your website update | Deborah Circle Ministry</title>
 <style>
-:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f8f5ee;color:#20313f}main{max-width:640px;margin:6vh auto;padding:24px}h1{font-family:Georgia,serif;font-size:2rem}section{background:white;border:1px solid #d8d4c8;border-radius:12px;padding:24px}h2{margin-top:0;font-size:1.4rem}p,li{line-height:1.65}a{color:#355d75}button{padding:.8rem 1rem;border:0;border-radius:6px;color:white;background:#274c66;font:inherit;cursor:pointer}button:disabled{opacity:.6}small{display:block;margin-top:16px;color:#525c63}#state[data-state="error"]{color:#982e30}#state[data-state="success"]{color:#246241}
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f8f5ee;color:#20313f}
+main{max-width:760px;margin:3vh auto;padding:clamp(16px,4vw,32px)}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,2.6rem);line-height:1.15;margin:.35em 0 .5em}
+h2{font-size:1.2rem;margin:0 0 10px}p,li{line-height:1.6}p{margin:.6em 0}a{color:#355d75}section{background:#fff;border:1px solid #d8d4c8;border-radius:12px;padding:20px;margin:14px 0}
+.brand{font-weight:600;color:#6d5b3e;font-size:.85rem}.intro{max-width:60ch;color:#46535a}
+.step{display:flex;gap:12px;align-items:flex-start}.step-number{flex:none;border-radius:100%;width:28px;height:28px;background:#ede7d9;color:#4d4432;display:grid;place-items:center;font-weight:bold}.step-body{flex:1;min-width:0}
+#state[data-state="error"]{color:#982e30}#state[data-state="success"]{color:#246241}
+button,.button{display:inline-block;padding:.75rem 1rem;border:1px solid #274c66;border-radius:7px;color:white;background:#274c66;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.4}
+button.secondary,.button.secondary{color:#274c66;background:white}button:disabled{opacity:.52;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+small{display:block;margin-top:12px;color:#525c63;line-height:1.5}
+.review{display:flex;gap:10px;align-items:flex-start;margin:16px 0;line-height:1.6}.review input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:#274c66}
+.notice{padding:12px;border-radius:8px;background:#f5f1e7;font-size:.94rem}.notice.success{background:#e7f4e9;color:#245539}.notice.error{background:#fbece8;color:#8c3030}
+:focus-visible{outline:3px solid #c68328;outline-offset:3px}
+[hidden]{display:none!important}
 </style>
 </head>
-<body><main><p>Deborah Circle Ministry · Website editor</p><h1>Publishing status</h1>
-<section aria-live="polite"><h2 id="state">Checking your website…</h2><p id="message">Please wait while we check the latest update.</p><ul id="steps"></ul><small id="time"></small></section>
-<p><button id="refresh">Check again</button> &nbsp; <a href="https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main">Return to the editor</a> · <a href="../">View website</a></p>
-<p><small>Saving in the editor and making changes visible on the website are separate steps. If a publish fails, an earlier version may remain visible. Do not assume an unpublished page has been removed until this status confirms it.</small></p>
+<body><main>
+<p class="brand">Deborah Circle Ministry · Website editor</p>
+<h1>Confirm your website update</h1>
+<p class="intro">Every update is complete only after it is saved, checked on the live website, and reviewed by you.</p>
+<section class="step">
+  <span class="step-number" aria-hidden="true">1</span><div class="step-body">
+    <h2>Edit and save</h2>
+    <p>Start here before making changes. The editor opens in another tab; save your changes there, then return to this page.</p>
+    <p id="session" class="notice" hidden></p>
+    <div class="actions"><button id="start" disabled>Start editing</button><button id="cancel" class="secondary" hidden>End editing session</button><a id="editor" href="https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main" target="_blank" rel="noopener">Open Pages CMS</a></div>
+    <small>If you already saved in Pages CMS, continue to step 2. Unsaved drafts are not included in the checks.</small>
+  </div>
+</section>
+<section class="step">
+  <span class="step-number" aria-hidden="true">2</span><div class="step-body">
+    <h2>Wait for the website checks</h2>
+    <div aria-live="polite" aria-atomic="true"><h2 id="state">Checking your website…</h2><p id="message">Please wait while we check the latest update.</p><ul id="steps"></ul><small id="time"></small></div>
+    <div class="actions"><button id="refresh" class="secondary">Check again</button></div>
+  </div>
+</section>
+<section class="step">
+  <span class="step-number" aria-hidden="true">3</span><div class="step-body">
+    <h2>Review and finish</h2>
+    <p>After the website checks pass, open the website and make sure your change looks right. If you removed content, make sure it is no longer visible.</p>
+    <div class="actions"><a id="view" class="button secondary" href="../" target="_blank" rel="noopener">Open live website</a></div>
+    <label class="review"><input id="review" type="checkbox" disabled><span>I saved my changes in Pages CMS and checked that the live website reflects what I intended.</span></label>
+    <button id="finish" disabled>Confirm and finish</button>
+    <p id="completion" class="notice" role="status">Finish is available after the latest saved update passes the website checks.</p>
+    <small>Your confirmation is saved only in this browser, not sent to the administrator. A newer saved update requires a new confirmation.</small>
+  </div>
+</section>
+<p><small>If a publish fails, the previous website version may still be visible. Contact the administrator promptly if an intended removal has not been confirmed. This checklist cannot see unsaved editor drafts.</small></p>
 </main>
 <script>
 const api="https://api.github.com/repos/Bissejames/DeborahPoCSP";
-function show(label,message,steps,state="pending") {
-  document.querySelector("#state").textContent=label;
-  document.querySelector("#state").dataset.state=state;
-  document.querySelector("#message").textContent=message;
-  const list=document.querySelector("#steps"); list.replaceChildren();
+const prefix="dcm-publishing-v2:";
+const byId=id=>document.getElementById(id);
+let currentSha=null, verifiedSha=null, busy=false, lastCheck=0;
+let session=load("session"), confirmation=load("confirmation");
+function load(key){try{return JSON.parse(localStorage.getItem(prefix+key));}catch{return null;}}
+function persist(key,value){try{if(value===null)localStorage.removeItem(prefix+key);else localStorage.setItem(prefix+key,JSON.stringify(value));return true;}catch{return false;}}
+function show(label,message,steps,state="pending"){
+  byId("state").textContent=label;byId("state").dataset.state=state;
+  byId("message").textContent=message;
+  const list=byId("steps");list.replaceChildren();
   for(const step of steps){const li=document.createElement("li");li.textContent=step;list.append(li);}
-  document.querySelector("#time").textContent="Last checked: "+new Date().toLocaleTimeString();
+  byId("time").textContent="Last checked: "+new Date().toLocaleTimeString();
 }
-async function read(url){const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error("Status unavailable");return response.json();}
-let busy=false;
-async function check(){
-  if(busy)return;busy=true;document.querySelector("#refresh").disabled=true;
+function sync(){
+  const awaitingSave=!!session && session.baseline===currentSha;
+  const complete=!!verifiedSha && confirmation?.sha===verifiedSha && !awaitingSave;
+  byId("start").disabled=busy||!currentSha||!!session;
+  byId("session").hidden=!session;byId("cancel").hidden=!session;byId("cancel").disabled=busy;
+  byId("session").textContent=session?(awaitingSave?"Editing session started. Save your changes in Pages CMS, then return here.":"A newer saved update has been detected. Continue through the checks."):"";
+  byId("review").disabled=busy||!verifiedSha||awaitingSave||complete;
+  byId("finish").disabled=byId("review").disabled||!byId("review").checked;
+  const note=byId("completion");note.className="notice";
+  if(complete){note.className+=" success";note.textContent="Update complete — you confirmed the live website on "+new Date(confirmation.at).toLocaleString()+".";}
+  else if(awaitingSave){note.textContent="No new save detected for this editing session. Save in Pages CMS, then check again.";}
+  else if(!verifiedSha){note.textContent="Finish is available after the latest saved update passes the website checks.";}
+  else{note.textContent="The latest update passed the website checks. Review it and select Confirm and finish.";}
+}
+async function read(url){
+  const response=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error("Status unavailable");return response.json();
+}
+async function inspect(){
+  const head=await read(api+"/branches/main");
+  const sha=head.commit.sha;
+  const runs=await read(api+"/actions/workflows/pages.yml/runs?branch=main&head_sha="+encodeURIComponent(sha)+"&per_page=10");
+  const run=runs.workflow_runs.filter(r=>!(r.display_title||"").includes("Notification test")).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))[0];
+  if(!run||run.head_sha!==sha)return {sha,state:"waiting"};
+  if(run.status!=="completed")return {sha,state:"publishing"};
+  if(run.conclusion!=="success")return {sha,state:"failed"};
+  const receipt=await read("../publish-receipt.json?t="+Date.now());
+  if(receipt.sha!==sha)return {sha,state:"propagating"};
+  return {sha,state:"verified"};
+}
+function render(result){
+  const previous=verifiedSha;
+  const newVerified=result.state==="verified"?result.sha:null;
+  if(currentSha!==result.sha||previous!==newVerified)byId("review").checked=false;
+  currentSha=result.sha;verifiedSha=newVerified;
+  switch(result.state){
+    case "waiting":show("Saved — waiting to publish","The latest saved update is not yet confirmed on the website.",["Wait a minute, then check again.","If this lasts several minutes, contact the administrator."]);break;
+    case "publishing":show("Publishing in progress","The website is being updated or checked.",["Wait a minute, then check again."]);break;
+    case "failed":show("Website update not confirmed","The latest publishing attempt did not finish successfully. Your saved work should still be in the editor, but the previous website version may remain visible.",["Check the title, URL, date and photos in the editor.","Correct obvious issues and save once. If the content looks correct, contact the administrator to retry.","Do not repeatedly toggle publishing."],"error");break;
+    case "propagating":show("Waiting for website confirmation","The publishing task finished, but the public website is not showing the newest release yet.",["Check again in a minute.","Contact the administrator if the status does not change."]);break;
+    case "verified":show("Website is up to date","The latest saved update was published and the public website checks passed.",["Continue to step 3 to review and finish."],"success");break;
+  }
+}
+async function check({finish=false}={}){
+  if(busy)return;const requested=finish?verifiedSha:null;
+  if(finish&&(!requested||!byId("review").checked||session?.baseline===requested))return;
+  busy=true;byId("refresh").disabled=true;sync();
+  let stored=true,finished=false;
   try{
-    const head=await read(api+"/branches/main");
-    const runs=await read(api+"/actions/workflows/pages.yml/runs?branch=main&head_sha="+head.commit.sha+"&per_page=10");
-    const run=runs.workflow_runs.filter(r=>!r.display_title.includes("Notification test")).sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at))[0];
-    if(!run || run.head_sha!==head.commit.sha){
-      show("Saved — waiting to publish","Your latest saved update is not yet confirmed on the website.",["Wait a minute, then check again.","If this lasts several minutes, contact the administrator."]);return;
+    const result=await inspect();render(result);
+    if(finish&&result.state==="verified"&&result.sha===requested&&byId("review").checked){
+      confirmation={sha:requested,at:new Date().toISOString()};session=null;
+      stored=persist("confirmation",confirmation);persist("session",null);finished=true;
     }
-    if(run.status!=="completed"){
-      show("Publishing in progress","Your changes are saved. The website is being updated or checked.",["Wait a minute, then check again."]);return;
-    }
-    if(run.conclusion!=="success"){
-      show("Website update not confirmed","The latest publishing attempt did not finish successfully. Your saved work is still in the editor, but the previous website version may remain visible.",["Return to the editor and check that the title, URL, date and photos are valid.","Correct any obvious issue and save once. Then check this page again.","If the content is correct or the problem continues, ask the administrator to retry publishing. Do not repeatedly toggle publishing."],"error");return;
-    }
-    const receipt=await read("../publish-receipt.json?t="+Date.now());
-    if(receipt.sha!==head.commit.sha){
-      show("Waiting for website confirmation","The publishing task finished, but the public website is not showing the newest release yet.",["Check again in a minute.","If the status does not change, contact the administrator."]);return;
-    }
-    show("Website is up to date","The latest saved update was published and the public website checks passed.",["Open the website and review your changes."],"success");
-  }catch(error){show("Unable to check status","We could not confirm the website status right now. This does not mean your update failed.",["Check again in a minute.","If the problem continues, contact the administrator."],"error");}
-  finally{busy=false;document.querySelector("#refresh").disabled=false;}
+  }catch{
+    currentSha=null;verifiedSha=null;byId("review").checked=false;
+    show("Unable to check status","We could not confirm the website status right now. This does not mean your update failed.",["Check again in a minute.","Contact the administrator if the problem continues."],"error");
+  }finally{
+    busy=false;lastCheck=Date.now();byId("refresh").disabled=false;sync();
+    if(finish&&!finished&&verifiedSha)byId("completion").textContent="A newer update was detected or the review could not be confirmed. Review the latest website and try again.";
+    if(finished&&!stored)byId("completion").textContent+=" Browser storage is unavailable; this confirmation will not survive a reload.";
+  }
 }
-document.querySelector("#refresh").addEventListener("click",check);check();setInterval(check,240000);
+byId("start").addEventListener("click",()=>{
+  if(!currentSha||session)return;
+  session={baseline:currentSha,at:new Date().toISOString()};confirmation=null;persist("session",session);persist("confirmation",null);
+  byId("review").checked=false;sync();window.open(byId("editor").href,"_blank","noopener");
+});
+byId("cancel").addEventListener("click",()=>{
+  if(!session||busy)return;
+  session=null;persist("session",null);byId("review").checked=false;sync();
+  byId("completion").textContent="Editing session ended without confirming an update. You can start again or review the current release.";
+});
+byId("refresh").addEventListener("click",()=>check());
+byId("review").addEventListener("change",sync);
+byId("finish").addEventListener("click",()=>check({finish:true}));
+window.addEventListener("focus",()=>{if(Date.now()-lastCheck>20000)check();});
+sync();check();setInterval(()=>{if(!document.hidden)check();},240000);
 </script></body></html>
