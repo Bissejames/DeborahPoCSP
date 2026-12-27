@@ -1,10 +1,10 @@
 {
   "title": "CMS acceptance test — sample announcement",
   "slug": "cms-acceptance-sample-announcement",
-  "published": false,
+  "published": true,
   "date": "2026-12-26",
   "layout": "standard",
-  "cover": "/images/who.jpg",
-  "cover_alt": "Existing ministry photograph used for the sample announcement",
-  "body": "<p>This is a temporary sample announcement for testing the website editor. It is not an official ministry announcement.</p>"
+  "cover": "/images/cms-uat-photo-test.jpg",
+  "cover_alt": "Ministry outreach photograph in Ethiopia",
+  "body": "<p>This is a temporary sample announcement for testing the website editor. It is not an official ministry announcement.</p><img src=\"/images/cms-uat-photo-test.jpg\" alt=\"Ministry outreach photograph in Ethiopia\"><p></p>"
 }
