@@ -1,12 +1,65 @@
-# Helina's website editing guide
+# Helina's website editing and testing guide
 
-## Getting started (test environment)
-Your administrator will send an invitation from Pages CMS. The PoC test website is https://bissejames.github.io/DeborahPoCSP/. It is separate from the ministry's production website.
-1. Open https://app.pagescms.org/ and sign in using the invited email address.
-2. Open DeborahPoCSP; for this test, choose **main** in the branch menu. Direct link: https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main
-3. The left menu lists Home, About, Vision and Mission, Founder, Mentorship, Fundraising, Giving and Donations, Programs, Gallery, Podcast, Who We Serve, Get Involved, Contact, Footer, New Pages, and News and Articles.
+Welcome, Helina! You can use this guide to practise updating the Deborah Circle Ministry website without editing code or using GitHub.
 
-Saving on main automatically rebuilds the PoC test website; existing section edits publish only after the deployment and live website checks succeed. New pages and articles remain unpublished until you switch Publish to website on. Do not edit the development branch unless your administrator directs you to.
+## 1. Open these three links
+
+| What you want to do | Link |
+|---|---|
+| Edit website content | [Open Pages CMS](https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main) |
+| See the changes you make | [Open the test website](https://bissejames.github.io/DeborahPoCSP/) |
+| Check that your changes are published | [Open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/) |
+
+You can bookmark these three pages in your browser. The test website is separate from **deborahcircleministry.org**, the ministry's existing production website. Your test changes will not change the production website. The test website and its saved content are publicly accessible, so use only appropriate sample text and photos and never upload confidential information.
+
+### Sign in to Pages CMS for the first time
+
+1. Look for the Pages CMS invitation your website administrator sends to your email address. If it has not arrived, check spam or ask the administrator to resend it.
+2. Open the invitation and follow the sign-in instructions using **the same email address that received the invitation**. Invited editors do not need a GitHub account.
+3. Open [Pages CMS](https://app.pagescms.org/github/Bissejames/DeborahPoCSP/main). If prompted to choose a project, choose **DeborahPoCSP**. If prompted to choose a branch, select **main**. This is the test website's editing area.
+4. You should see the sections of the website in the left menu, including About, Gallery, New Pages and News and Articles. If the project is missing or access is denied, ask your administrator to check the invitation.
+
+The test website and publishing confirmation page do not require sign-in. Keep them open in separate browser tabs.
+
+## 2. Your first practice update (about 5 minutes)
+
+1. Open the [publishing confirmation page](https://bissejames.github.io/DeborahPoCSP/publishing-status/) and choose **Start editing**.
+2. In Pages CMS, select **About**. Keep a copy of the original paragraph so you can restore it later.
+3. Add a short paragraph, such as “This is a practice website update.” Choose **Save**.
+4. Go back to publishing confirmation. Wait for **Website is up to date**. If it is still publishing, wait a minute and choose **Check again**.
+5. Click **Open live website**. Find the About section and verify the sample paragraph appears.
+6. Return to publishing confirmation, tick the review checkbox and choose **Confirm and finish**. Look for “Update complete.”
+7. When ready, remove the practice paragraph and save again. Repeat the confirmation process to verify the original content has been restored.
+
+Saving and publishing are separate steps: it may take a few minutes for a saved change to appear on the test website.
+
+## 3. Things to try during your practice session
+
+Complete the publishing confirmation steps after each saved test change. Try one task at a time.
+
+- [ ] Edit an About paragraph, add a heading and try bold or italic formatting.
+- [ ] Upload an appropriate test photo and add a short description of the image.
+- [ ] Create a new article (for example, “Practice ministry update”), choose a unique URL name such as `practice-ministry-update`, enter a date and some sample text, turn **Publish to website** on, and save. Verify it appears under **More → News & Updates**.
+- [ ] Turn off **Publish to website** for the practice article, save, confirm publishing and check that the article disappears from the news list and its former public address is no longer accessible.
+- [ ] Create a new page (for example, “Practice page”), choose a unique URL name such as `practice-page`, enter sample content, turn on **Publish to website** and **Show in main navigation**, and save. Verify the page appears under **More**.
+- [ ] Turn off **Publish to website** for the practice page, save, confirm publishing and check that it disappears from navigation.
+- [ ] Restore any original text or images you changed, remove only your own practice entries if you no longer need them, and confirm the final update.
+
+Choose a different URL name if the suggested one is already in use. Do not delete existing ministry content or images during testing.
+
+## 4. If something does not work
+
+- **Cannot sign in:** use the invited email address and contact the administrator if access is denied.
+- **Publishing in progress:** wait a minute and check again. Do not repeatedly save or change the publishing switch.
+- **Website update not confirmed:** follow the status-page guidance. Check required fields; correct obvious mistakes and save once. If the content looks right, ask the administrator to help.
+- **Website is up to date but you cannot find your change:** check that you are on the test website, refresh the page, and contact the administrator if the change still is not visible.
+- **Accidental change:** correct the content and save again, or ask the administrator to help recover a previous version.
+
+Automatic failure emails are not activated yet. Use the publishing confirmation page for updates and contact the administrator if there is a problem.
+
+---
+
+## Detailed editing instructions
 
 ## Required: confirm every website update
 
