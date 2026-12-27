@@ -35,3 +35,6 @@ GitHub Actions run: https://github.com/Bissejames/DeborahPoCSP/actions/runs/5167
 - Full rendered pre-save browser preview and one-click historical recovery are not provided or verified natively. The development build can preview saved content after a branch edit. Unsaved edits stay in browser; published entries can be corrected by editing again; older history may require admin help.
 - Do not store confidential drafts in public GitHub. No production rollout or preview hosting settings were modified.
 - Separate approval required for any production migration or additional hosting setup; no live production domain changes.
+
+## Deployment failure during owner testing — December 26, 2026
+- Owner correctly saved the article as unpublished, but GitHub Pages deployment run 52059314611 failed to find its uploaded artifact. A retry reported duplicate artifacts in the same run. Existing public output remained online; the content change itself was saved. Trigger a fresh deployment from current main rather than retrying that same run again. This is a deployment failure, not a CMS publishing flag error.
