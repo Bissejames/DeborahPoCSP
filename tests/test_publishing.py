@@ -21,8 +21,8 @@ class PublishingTests(unittest.TestCase):
             f.write_text("Page: " + route)
         for collection in ("pages", "articles"):
             (self.content / collection).mkdir(parents=True)
-        (self.content / "articles/draft.json").write_text(json.dumps({"slug":"draft","published":False}))
-        (self.content / "pages/new.json").write_text(json.dumps({"slug":"new","published":True}))
+        (self.content / "articles/draft.json").write_text(json.dumps({"title":"Draft article","published":False}))
+        (self.content / "pages/new.json").write_text(json.dumps({"title":"New page","published":True}))
         self.expected = p.create(self.dist, "latest", self.content, {"routes":{"news/deleted/":"previous"}})
 
     def live(self, base, route, nonce):

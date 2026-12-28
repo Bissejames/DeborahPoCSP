@@ -39,13 +39,13 @@ Complete the publishing confirmation steps after each saved test change. Try one
 
 - [ ] Edit an About paragraph, add a heading and try bold or italic formatting.
 - [ ] Upload an appropriate test photo and add a short description of the image.
-- [ ] Create a new article (for example, “Practice ministry update”), choose a unique URL name such as `practice-ministry-update`, enter a date and some sample text, turn **Publish to website** on, and save. Verify it appears under **More → News & Updates**.
+- [ ] Create a new article (for example, “Practice ministry update”), enter a date and some sample text, turn **Publish to website** on, and save. Verify it appears under **More → News & Updates**.
 - [ ] Turn off **Publish to website** for the practice article, save, confirm publishing and check that the article disappears from the news list and its former public address is no longer accessible.
-- [ ] Create a new page (for example, “Practice page”), choose a unique URL name such as `practice-page`, enter sample content, turn on **Publish to website** and **Show in main navigation**, and save. Verify the page appears under **More**.
+- [ ] Create a new page (for example, “Practice page”), enter sample content, turn on **Publish to website** and **Show in main navigation**, and save. Verify the page appears under **More**.
 - [ ] Turn off **Publish to website** for the practice page, save, confirm publishing and check that it disappears from navigation.
 - [ ] Restore any original text or images you changed, remove only your own practice entries if you no longer need them, and confirm the final update.
 
-Choose a different URL name if the suggested one is already in use. Do not delete existing ministry content or images during testing.
+The site creates the web address automatically from the title. Choose a different title if the editor says that name already exists. Do not delete existing ministry content or images during testing.
 
 ## 4. If something does not work
 
@@ -86,17 +86,17 @@ Use JPG, PNG or WebP for normal photographs; preferably resize very large images
 
 ## New page
 1. Select **New Pages** and **New entry**.
-2. Enter a page title and a short, unique URL name, e.g. community-outreach. Use lowercase letters, numbers and hyphens only. The resulting address is /pages/community-outreach/.
+2. Enter a unique page title, for example Community Outreach. The website automatically creates its address (/pages/community-outreach/). You do not need to type a URL.
 3. Choose Standard, Wide or Feature with cover photo. All support formatted text and inline images; Wide provides more room, and Feature puts more emphasis on a cover photo.
 4. Enter the content and optionally select a cover photo with a description.
 5. Leave **Publish to website** off until ready. Turn **Show in main navigation** on if the page should appear under More after publishing.
 6. Select **Create entry**. When ready, open it again, turn Publish to website on, then Save. Complete the publishing confirmation checklist and look under **More** in the main menu; new pages do not appear as separate top-level menu items.
-7. Turn Publish to website off to remove the page from the generated site and menu while retaining the entry. Complete the confirmation checklist and check that the page is no longer accessible. Use Delete only when certain. Avoid changing a URL name on an already shared page because old links will stop working.
+7. Turn Publish to website off to remove the page from the generated site and menu while retaining the entry. Complete the confirmation checklist and check that the page is no longer accessible. Use Delete only when certain. Editing the title later keeps the original web address.
 
 ## Article or announcement
 1. Select **News and Articles**, then New entry.
-2. Add title, URL name, publication date, layout, cover photo and formatted content.
-3. Leave Publish to website off for a draft. When ready, switch it on and save. The article automatically appears in More → News & Updates, newest dates first. Its address is /news/your-url-name/. Complete the publishing confirmation checklist.
+2. Add a unique title, publication date, layout, optional cover photo and formatted content. The web address is generated automatically.
+3. Leave Publish to website off for a draft. When ready, switch it on and save. The article automatically appears in More → News & Updates, newest dates first. Its address is generated from the title, for example /news/practice-ministry-update/. Editing the title later keeps the original web address. Complete the publishing confirmation checklist.
 4. To remove an article, turn Publish off or delete the entry. Complete the checklist to confirm the article is no longer accessible.
 
 ## Drafts, preview and recovery

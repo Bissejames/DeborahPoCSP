@@ -907,7 +907,7 @@ content:
   format: json
   filename: '{primary}.json'
   view:
-    primary: slug
+    primary: title
     fields:
     - title
     - published
@@ -918,16 +918,6 @@ content:
     description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
     required: true
-  - name: slug
-    label: Website URL name
-    description: Use lowercase letters and numbers, with single hyphens between words (example: community-outreach). The title above can contain capital letters and spaces.
-    type: string
-    required: true
-    pattern:
-      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
-      message: Use only lowercase letters, numbers and single hyphens, such as helina-test.
-    options:
-      maxlength: 80
   - name: published
     label: Publish to website
     description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
@@ -968,7 +958,7 @@ content:
   format: json
   filename: '{primary}.json'
   view:
-    primary: slug
+    primary: title
     fields:
     - title
     - published
@@ -979,16 +969,6 @@ content:
     description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
     type: string
     required: true
-  - name: slug
-    label: Website URL name
-    description: Use lowercase letters and numbers, with single hyphens between words (example: community-outreach). The title above can contain capital letters and spaces.
-    type: string
-    required: true
-    pattern:
-      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
-      message: Use only lowercase letters, numbers and single hyphens, such as helina-test.
-    options:
-      maxlength: 80
   - name: published
     label: Publish to website
     description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
