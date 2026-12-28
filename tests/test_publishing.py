@@ -26,6 +26,7 @@ class PublishingTests(unittest.TestCase):
         self.expected = p.create(self.dist, "latest", self.content, {"routes":{"news/deleted/":"previous"}})
 
     def live(self, base, route, nonce):
+        route = route.split("?", 1)[0]
         path = self.dist / (route + "index.html" if route.endswith("/") or not route else route)
         return (200, path.read_bytes()) if path.exists() else (404, b"")
 
@@ -38,6 +39,26 @@ class PublishingTests(unittest.TestCase):
     def test_successful_publish_and_unpublish(self):
         with patch.object(p, "get", side_effect=self.live):
             self.assertEqual(p.verify("https://example.test", self.expected, "x"), (4,2))
+
+    def test_versioned_photo_bytes_verified(self):
+        photo = self.dist / "images" / "founder.jpg"
+        photo.parent.mkdir()
+        photo.write_bytes(b"new photo")
+        version = p.digest(photo.read_bytes())
+        url = f"images/founder.jpg?v={version}"
+        (self.dist / "index.html").write_text(f'<img src="{url}" alt="Founder">')
+        expected = p.create(self.dist, "latest", self.content)
+        self.assertEqual(expected["receipt"]["images"], {url: version})
+        with patch.object(p, "get", side_effect=self.live):
+            self.assertEqual(p.verify("https://example.test", expected, "x"), (4, 1))
+            photo.write_bytes(b"old photo")
+            with self.assertRaisesRegex(ValueError, "photo is missing or stale"):
+                p.verify("https://example.test", expected, "x")
+            with self.assertRaisesRegex(ValueError, "does not match its version"):
+                p.create(self.dist, "bad", self.content)
+            photo.unlink()
+            with self.assertRaisesRegex(ValueError, "photo is missing or stale"):
+                p.verify("https://example.test", expected, "x")
 
     def test_stale_release_detected(self):
         self.expected["receipt"]["sha"] = "newer"

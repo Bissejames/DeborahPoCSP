@@ -97,6 +97,18 @@ class SiteTests(unittest.TestCase):
         self.write("gallery.json",data);html=self.build()
         self.assertLess(html.index("images/new-photo.png"),html.index("images/gallery/"))
         self.assertTrue((self.out/"images/new-photo.png").exists())
+    def test_replacing_photo_under_same_filename_changes_rendered_url(self):
+        path = self.root/"site/images/about-cms/about.png"
+        before = b.image_url("/images/about-cms/about.png")
+        self.assertIn(before, self.build())
+        path.write_bytes(b"different photo bytes for cache-version test")
+        after = b.image_url("/images/about-cms/about.png")
+        self.assertNotEqual(before, after)
+        rendered = self.build()
+        self.assertIn(after, rendered)
+        self.assertNotIn(before, rendered)
+        self.assertEqual((self.out/"images/about-cms/about.png").read_bytes(), path.read_bytes())
+
     def test_invalid_content(self):
         for bad in ['<script>alert(1)</script>','<a href="javascript:alert(1)">Link</a>','<img src="/images/no.png" alt="Missing">','<img src="/images/about-cms/about.png">']:
             with self.assertRaises(ValueError): b.rich(bad)

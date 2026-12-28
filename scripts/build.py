@@ -33,7 +33,8 @@ def image_url(value):
     if (not path.is_relative_to("images") or ".." in path.parts or
         path.suffix.lower() not in IMAGE_EXTENSIONS or not (SITE/path).is_file()):
         raise ValueError(f"Image must refer to an existing uploaded photo: {value!r}")
-    return quote(path.as_posix(), safe="/")
+    version = hashlib.sha256((SITE/path).read_bytes()).hexdigest()
+    return quote(path.as_posix(), safe="/") + "?v=" + version
 
 
 def safe_url(value, video=False):
