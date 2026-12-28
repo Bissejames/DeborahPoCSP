@@ -1,5 +1,7 @@
 """Build the ministry website from validated JSON content; standard library only."""
 import argparse
+import hashlib
+import unicodedata
 import json
 import re
 import shutil
@@ -145,13 +147,30 @@ def render_fields(template,content):
     return re.sub(r"\{\{FIELD:([^:]+):([^:]+):([^}]+)\}\}",lambda m:field(*m.groups()),template)
 
 
+def entry_slug(path, entry):
+    """Keep old links; otherwise derive a stable route from the CMS filename."""
+    legacy = entry.get("slug")
+    if legacy not in (None, ""):
+        if not isinstance(legacy, str) or not SLUG.fullmatch(legacy) or len(legacy) > 80:
+            raise ValueError(f"{path.name}: invalid legacy URL name")
+        return legacy
+    stem = path.stem
+    if SLUG.fullmatch(stem) and len(stem) <= 80:
+        return stem
+    # Unusual or long filenames must not break the whole website. Retain a
+    # deterministic suffix to distinguish names that normalize to the same text.
+    normalized = unicodedata.normalize("NFKD", stem).encode("ascii", "ignore").decode().lower()
+    prefix = re.sub(r"[^a-z0-9]+", "-", normalized).strip("-")[:63].rstrip("-") or "entry"
+    suffix = hashlib.sha256(stem.encode("utf-8")).hexdigest()[:16]
+    return f"{prefix}-{suffix}"
+
+
 def entries(collection, preview=False):
     found=[];slugs=set()
     for path in sorted((ROOT/"content"/collection).glob("*.json")):
         entry=read(path)
-        slug=entry.get("slug","")
-        if not SLUG.fullmatch(slug) or len(slug)>80:
-            raise ValueError(f"{path.name}: use a URL name such as community-outreach")
+        slug=entry_slug(path, entry)
+        entry["slug"]=slug
         if slug in slugs:raise ValueError(f"Duplicate URL name: {slug}")
         slugs.add(slug)
         if not entry.get("published",False) and not preview:continue

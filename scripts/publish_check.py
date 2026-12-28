@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from build import entry_slug
 
 ROUTE = re.compile(r"(?:|news/|publishing-status/|(?:pages|news)/[a-z0-9-]{1,80}/)")
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,7 @@ def create(dist, sha, content, previous=None):
     for collection, prefix in (("pages", "pages"), ("articles", "news")):
         for path in (content / collection).glob("*.json"):
             entry = json.loads(path.read_text())
-            route = prefix + "/" + entry["slug"] + "/"
+            route = prefix + "/" + entry_slug(path, entry) + "/"
             if not ROUTE.fullmatch(route):
                 raise ValueError("Invalid content route")
             if entry.get("published", False) is True:

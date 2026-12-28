@@ -52,6 +52,38 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('href="pages/outreach/"',self.build());self.assertFalse(page.exists())
         (self.root/"content/articles/news.json").unlink();self.build()
         self.assertFalse((self.out/"news/news/index.html").exists())
+    def test_title_only_entries_keep_stable_routes(self):
+        page = self.entry(navigation=True)
+        article = self.entry(date="2026-12-24")
+        for entry in (page, article):
+            entry.pop("slug")
+        self.write("pages/community-outreach.json", page)
+        self.write("articles/ministry-update.json", article)
+        self.assertIn('href="pages/community-outreach/"', self.build())
+        self.assertTrue((self.out/"news/ministry-update/index.html").exists())
+        page["title"] = "Changed title"
+        article["title"] = "Updated announcement"
+        self.write("pages/community-outreach.json", page)
+        self.write("articles/ministry-update.json", article)
+        self.assertIn("Changed title", self.build())
+        self.assertIn("Updated announcement", (self.out/"news/ministry-update/index.html").read_text())
+        page["published"] = article["published"] = False
+        self.write("pages/community-outreach.json", page)
+        self.write("articles/ministry-update.json", article)
+        self.build()
+        self.assertFalse((self.out/"pages/community-outreach/index.html").exists())
+        self.assertFalse((self.out/"news/ministry-update/index.html").exists())
+
+    def test_filename_routes_are_safe_and_stable(self):
+        from pathlib import Path
+        for name in ("Upper Case.json", "ሰላም.json", "a"*120+".json"):
+            slug = b.entry_slug(Path(name), {})
+            self.assertTrue(b.SLUG.fullmatch(slug))
+            self.assertLessEqual(len(slug), 80)
+            self.assertEqual(slug, b.entry_slug(Path(name), {"title": "Edited title"}))
+        self.assertNotEqual(b.entry_slug(Path("a b.json"), {}), b.entry_slug(Path("a+b.json"), {}))
+        self.assertEqual(b.entry_slug(Path("old-filename.json"), {"slug": "old-address"}), "old-address")
+
     def test_draft_preview_not_public(self):
         self.write("pages/draft.json",self.entry(slug="draft",published=False,navigation=True))
         self.assertNotIn("pages/draft/",self.build())
