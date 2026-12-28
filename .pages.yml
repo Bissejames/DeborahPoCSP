@@ -924,89 +924,7 @@ content:
     type: string
     required: true
     pattern:
-      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*
-  - name: published
-    label: Publish to website
-    description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
-    type: boolean
-    default: false
-  - name: navigation
-    label: Show in main navigation
-    type: boolean
-    default: false
-  - name: layout
-    label: Page layout
-    type: select
-    default: standard
-    options: &id001
-      values:
-      - value: standard
-        label: Standard page
-      - value: wide
-        label: Wide page
-      - value: feature
-        label: Feature with cover photo
-  - name: cover
-    label: Cover photo (optional)
-    type: image
-  - name: cover_alt
-    label: Cover photo description
-    type: string
-  - name: body
-    label: Page content
-    type: rich-text
-    options: &id002
-      format: html
-      switcher: false
-- name: articles
-  label: News and Articles
-  type: collection
-  path: content/articles
-  format: json
-  filename: '{primary}.json'
-  view:
-    primary: slug
-    fields:
-    - title
-    - published
-    - date
-  fields:
-  - name: title
-    label: Page title
-    description: '**Required after saving:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for the website checks to pass, review your change, and select Confirm and finish. Save alone does not complete publishing.'
-    type: string
-    required: true
-  - name: slug
-    label: URL name (lowercase words separated by hyphens)
-    type: string
-    required: true
-  - name: published
-    label: Publish to website
-    description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
-    type: boolean
-    default: false
-  - name: date
-    label: Publication date
-    type: date
-    required: true
-    options:
-      format: yyyy-MM-dd
-  - name: layout
-    label: Page layout
-    type: select
-    default: standard
-    options: *id001
-  - name: cover
-    label: Cover photo (optional)
-    type: image
-  - name: cover_alt
-    label: Cover photo description
-    type: string
-  - name: body
-    label: Page content
-    type: rich-text
-    options: *id002
-
+      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
       message: Use only lowercase letters, numbers and single hyphens, such as helina-test.
     options:
       maxlength: 80
@@ -1067,34 +985,7 @@ content:
     type: string
     required: true
     pattern:
-      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*
-  - name: published
-    label: Publish to website
-    description: 'Turn off and save to remove this content. **Required:** [open publishing confirmation](https://bissejames.github.io/DeborahPoCSP/publishing-status/), wait for verification, review that the content is gone, and select Confirm and finish.'
-    type: boolean
-    default: false
-  - name: date
-    label: Publication date
-    type: date
-    required: true
-    options:
-      format: yyyy-MM-dd
-  - name: layout
-    label: Page layout
-    type: select
-    default: standard
-    options: *id001
-  - name: cover
-    label: Cover photo (optional)
-    type: image
-  - name: cover_alt
-    label: Cover photo description
-    type: string
-  - name: body
-    label: Page content
-    type: rich-text
-    options: *id002
-
+      regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
       message: Use only lowercase letters, numbers and single hyphens, such as helina-test.
     options:
       maxlength: 80
